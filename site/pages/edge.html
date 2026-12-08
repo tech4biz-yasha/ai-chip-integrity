@@ -1,0 +1,132 @@
+{{INTRO}}
+<section id="why">
+<div class="kicker">EDGE, PART 1 OF 6</div>
+<h2>On a robot, a wrong number becomes a wrong movement</h2>
+<p class="lede">In a data centre a silent error spoils an answer on a screen. On a robot the answer is a joint angle, a wheel speed or a gripper command, and the machine acts on it a few milliseconds later.</p>
+<div class="fig">
+<svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-size="12" role="img" aria-label="Camera frames and an instruction go into an AI model on the edge chip, which returns action numbers that drive the motors">
+<rect x="20" y="36" width="180" height="76" fill="none" stroke="#2B3B5E"/><text x="34" y="62" fill="#E8ECF4">what the robot sees</text><text x="34" y="82" fill="#93A0BA">camera frames, joint</text><text x="34" y="98" fill="#93A0BA">positions, a task</text>
+<line class="pulse" x1="200" y1="74" x2="262" y2="74" stroke="#39B9EE" stroke-width="2"/>
+<rect x="262" y="24" width="220" height="100" fill="none" stroke="#2B3B5E"/><text x="278" y="50" fill="#E8ECF4">AI model on the edge chip</text><text x="278" y="72" fill="#93A0BA">millions of multiplies</text><text x="278" y="94" fill="#F26D6D">one of them returns</text><text x="278" y="110" fill="#F26D6D">a wrong bit</text>
+<line class="pulse" x1="482" y1="74" x2="544" y2="74" stroke="#39B9EE" stroke-width="2"/>
+<rect x="544" y="36" width="150" height="76" fill="none" stroke="#2B3B5E"/><text x="558" y="62" fill="#E8ECF4">action numbers</text><text x="558" y="82" fill="#93A0BA">joint angles,</text><text x="558" y="98" fill="#93A0BA">gripper, speed</text>
+<line class="pulse" x1="694" y1="74" x2="746" y2="74" stroke="#39B9EE" stroke-width="2"/>
+<rect x="746" y="36" width="134" height="76" fill="none" stroke="#2B3B5E"/><text x="760" y="62" fill="#E8ECF4">motors move</text><text x="760" y="82" fill="#93A0BA">no error,</text><text x="760" y="98" fill="#93A0BA">no log line</text>
+<text x="20" y="170" fill="#5E6B86">Nothing between the chip and the motors compares the action with what the model should have returned.</text>
+</svg>
+<div class="cap">The same failure this site measures on data centre GPUs, with a different consequence: the wrong number is carried out as a movement.</div>
+</div>
+<div class="grid3">
+<div class="panel"><h3>Who this section is for</h3><p>Teams that build or deploy robots, mobile robots, drones and other machines that run AI models on a small onboard chip, and the people who have to sign off on their safety and quality.</p></div>
+<div class="panel"><h3>What it gives them</h3><p>The same open tests the data centre rows use, run on the board inside the machine, with a result file anyone can download and check. One row per board and per operating condition.</p></div>
+<div class="panel"><h3>What it does not replace</h3><p>A functional safety certification, a safety controller or a vendor's own diagnostics. It is outside evidence about whether the chip returns the right numbers, measured the same way on every vendor's board.</p></div>
+</div>
+</section>
+
+<section id="different">
+<div class="kicker">EDGE, PART 2 OF 6</div>
+<h2>Why an edge board needs its own conditions</h2>
+<p class="lede">A server GPU runs at one setting in a cooled room. The board inside a robot is set up by whoever builds the robot, and the same module can be a different machine from one product to the next.</p>
+<div class="grid2">
+<div class="panel"><h3>Power modes</h3><p>An edge module ships with several power modes, and each one changes how many CPU cores are switched on and how fast the CPU and GPU clocks may run. A result measured in one mode says nothing about another, so the mode has to be written into the result file.</p></div>
+<div class="panel"><h3>Heat</h3><p>A robot's computer sits in a sealed body with a small heatsink, sometimes with no fan, sometimes in a hot factory or in the sun. Marginal circuits are sensitive to temperature, so the temperature at the time of the test is part of the result.</p></div>
+<div class="panel"><h3>Shared memory</h3><p>A data centre GPU has its own memory. On an embedded module the GPU works in the same memory as the operating system. A memory test that fills most of the GPU's memory on a server would starve the system on a robot, so it has to hold more back.</p></div>
+<div class="panel"><h3>Error reporting</h3><p>Server GPUs report corrected and uncorrected memory errors through a management library. An embedded board may not expose those counters, and where its memory has no error correction there is nothing to count. A test has to say which of these it found, so that a quiet result is not read as a clean one.</p></div>
+</div>
+<h3>One module, four machines</h3>
+<p>NVIDIA's developer guide for Jetson Linux lists these power modes for the Jetson AGX Orin 64GB. The figures are NVIDIA's published settings, shown here to make the point; they are not measurements from this project.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Power mode</th><th>CPU cores switched on</th><th>Highest CPU clock</th><th>Highest GPU clock</th></tr></thead>
+<tbody>
+<tr><td>MAXN</td><td>12</td><td>2201.6 MHz</td><td>1301 MHz</td></tr>
+<tr><td>15W</td><td>4</td><td>1113.6 MHz</td><td>408 MHz</td></tr>
+<tr><td>30W (default)</td><td>8</td><td>1728 MHz</td><td>612 MHz</td></tr>
+<tr><td>50W</td><td>12</td><td>1497.6 MHz</td><td>816 MHz</td></tr>
+</tbody>
+</table></div>
+<p class="note">Source: <a href="https://docs.nvidia.com/jetson/archives/r36.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Linux Developer Guide, release 36.2, Platform Power and Performance</a>. Between the 15W and MAXN modes the GPU's clock ceiling differs by more than three times. A row for this board therefore needs one entry per power mode.</p>
+</section>
+
+<section id="today">
+<div class="kicker">EDGE, PART 3 OF 6</div>
+<h2>What the suite does on an edge board</h2>
+<p class="lede">The probes are the same ones behind every row on this site. Three things were added so that a result from a board says how the board was set up.</p>
+<h3>It records the board's setup in every result file</h3>
+<p>On a machine whose firmware reports a board model, every probe writes the following into the result file, next to the software versions. Anything that cannot be read is left out; nothing is guessed.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Field</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>board</code></td><td>The board model, as the firmware reports it to the operating system</td></tr>
+<tr><td><code>l4t</code></td><td>The NVIDIA Linux for Tegra release, on Jetson boards</td></tr>
+<tr><td><code>power_mode</code></td><td>The power mode the board was in</td></tr>
+<tr><td><code>cpu_online</code></td><td>Which CPU cores were switched on</td></tr>
+<tr><td><code>cpu_governor</code>, <code>cpu_max_khz</code></td><td>How the CPU clock is managed, and the highest clock it may pick</td></tr>
+<tr><td><code>gpu_governor</code>, <code>gpu_max_hz</code></td><td>The same for the GPU, where the operating system exposes it</td></tr>
+<tr><td><code>temp_c.&lt;zone&gt;</code></td><td>Every temperature sensor the operating system lists, read at the start of the run</td></tr>
+</tbody>
+</table></div>
+<h3>The memory test leaves room for the operating system</h3>
+<p>When the GPU shares its memory with the system, the memory probe tests a smaller share of what is free and writes the factor it used into the result file. A size given by hand with <code>--gb</code> is taken as given.</p>
+<h3>The error counter check looks where an edge board keeps its counts</h3>
+<p>When the NVIDIA management library has no memory error counters to report on such a device, the counter check reads the Linux kernel's own count of corrected and uncorrected memory errors. Where the board's memory has no error correction there is nothing to count, and the verdict says <code>counters-unavailable</code>.</p>
+<div class="callout"><b>Where this stands.</b> The three additions are in the repository and are covered by the test suite, which runs them against a made-up set of system files. They have not yet been run on a physical board. No edge board has a row on this site yet, and this page will say so until a result file exists.</div>
+</section>
+
+<section id="run">
+<div class="kicker">EDGE, PART 4 OF 6</div>
+<h2>Run it on a Jetson</h2>
+<p class="lede">The commands are the same as on any other chip. Two things differ: where PyTorch comes from, and writing down the power mode.</p>
+<pre><span class="c"># 1. install NVIDIA's PyTorch build for your JetPack release (link below), then check it sees the GPU</span>
+python3 -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+
+<span class="c"># 2. get the suite from source: the board support is newer than the last packaged release</span>
+git clone https://github.com/tech4biz-yasha/ai-chip-integrity
+cd ai-chip-integrity
+python3 -m pip install -e .
+
+<span class="c"># 3. note the power mode the board is in</span>
+sudo nvpmodel -q
+
+<span class="c"># 4. a one-minute smoke test, then the full run</span>
+chip-integrity run --quick
+chip-integrity run --name NAME</pre>
+<p class="note">NVIDIA publishes PyTorch for Jetson as wheels with GPU acceleration, each meant to be installed on top of a specific JetPack release. <a href="https://docs.nvidia.com/deeplearning/frameworks/install-pytorch-jetson-platform/index.html">NVIDIA's install guide</a> has the wheel for each release.</p>
+<p class="note">Run the full set once in each power mode you ship in, and name the files after the mode, for example <code>agx_orin_30w</code>. These steps have not yet been run on a board by this project. If one of them breaks on yours, <a href="https://github.com/tech4biz-yasha/ai-chip-integrity/issues">open an issue</a> with the output.</p>
+</section>
+
+<section id="policy">
+<div class="kicker">EDGE, PART 5 OF 6</div>
+<h2>The robot policy probe</h2>
+<p class="lede">The existing probes test the arithmetic a model is made of. This probe tests the model a robot actually runs, and reports the error in the units a robot maker works in.</p>
+<p>A robot policy is the AI model that turns what the robot sees into what it does next. The probe is being built to run a small open policy on the board with fixed, recorded inputs, so that every run should produce the same actions, and to check the result three ways:</p>
+<ol class="plainlist">
+<li>The actions are compared with a reference computed in 64-bit arithmetic on a CPU, inside a stated bound, and reported as joint angle and gripper error as well as raw numbers.</li>
+<li>The run is repeated and compared bit for bit, and the model's weights are read back from the chip after each run to confirm none has changed.</li>
+<li>A self-test plants faults in the layers that generate the actions, because published work found that the few bits that matter most sit there, and confirms that every one is caught.</li>
+</ol>
+<div class="callout"><b>Where this stands.</b> The probe is in development and is not yet in the repository. There are no results from it, and none will be shown here until it has run on a physical board.</div>
+</section>
+
+<section id="research">
+<div class="kicker">EDGE, PART 6 OF 6</div>
+<h2>What published research already shows</h2>
+<p class="lede">Several groups have shown what a wrong bit does to a robot's AI model. A short summary is below, and <a href="edge-research.html">the research page</a> goes through each paper with its numbers.</p>
+<p>Most of these studies inject faults on purpose, to show the consequence. How often an edge chip returns a wrong number with nobody attacking it, across boards, power modes and temperatures, is the question a public table of result files can answer.</p>
+<div class="grid2">
+<div class="panel"><h3>A few chosen bits are enough</h3><p>On robot policies of the vision-language-action kind, a few carefully chosen bit flips in the weights took task success to 0%, while hundreds of random flips did no harm. The damaging bits sat in a few action-generating layers. <a href="https://arxiv.org/abs/2608.15475">Gao et al., 2026</a></p></div>
+<div class="panel"><h3>It has been done on Jetson boards</h3><p>Electromagnetic pulses aimed at a Jetson Orin Nano and a Jetson AGX Thor corrupted models in memory without crashing the system. A robot arm running an open policy made abrupt, hazardous lunges. <a href="https://arxiv.org/abs/2611.31129">Horvath et al., 2026</a></p></div>
+<div class="panel"><h3>Shipped edge accelerators have returned wrong bits unprompted</h3><p>A bit-exact study of six edge AI accelerator units from five vendors found five silent failures, some in the vendor's software tools and some in the silicon, none of which raised an error. <a href="https://eprint.iacr.org/2026/3089">O'Brien, 2026</a></p></div>
+<div class="panel"><h3>Saving battery can cost bits</h3><p>Running a robot's chip at a lower voltage saves energy, and work on such systems reports that it can also introduce bit errors and task failures unless the design guards against them. <a href="https://arxiv.org/abs/2601.14140">Xie et al., 2026</a></p></div>
+</div>
+</section>
+
+<section id="rows">
+<div class="kicker">TAKE PART</div>
+<h2>Rows, and what comes next</h2>
+<p class="lede">Edge boards go into the same tables as every other chip, with their power mode and temperatures beside them.</p>
+<p>Further out, the <a href="run.html#roadmap">roadmap</a> moves from measuring wrong answers to catching them while the device is working. For robots that means a check on the policy's arithmetic during operation.</p>
+<div class="grid2">
+<div class="panel"><h3>No rows yet</h3><p>No edge or robot board has been measured so far. The first rows will be NVIDIA Jetson Orin modules, one entry per power mode. After that come accelerators that do not run PyTorch, checked bit for bit against an integer reference.</p></div>
+<div class="panel"><h3>Have a board?</h3><p>Run the suite and <a href="submit.html">submit a row</a>. A row is published only with its result files, and the files say which power mode and temperatures it was measured at. A real fault on a real board is the most useful thing anyone can send.</p></div>
+</div>
+</section>

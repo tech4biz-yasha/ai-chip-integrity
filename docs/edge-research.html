@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research on silent errors and bit flips in robot and edge AI chips | Chip Integrity</title>
+<meta name="description" content="Six recent papers, read for what they mean to someone who builds or deploys robots: what a wrong bit does to a robot's AI model, how often shipped edge accelerators return wrong answers with nobody attacking them, and what has not been measured yet.">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://chipintegrity.org/edge-research.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research on silent errors and bit flips in robot and edge AI chips | Chip Integrity">
+<meta property="og:description" content="Six recent papers, read for what they mean to someone who builds or deploys robots: what a wrong bit does to a robot's AI model, how often shipped edge accelerators return wrong answers with nobody attacking them, and what has not been measured yet.">
+<meta property="og:url" content="https://chipintegrity.org/edge-research.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Chip Integrity updates" href="feed.xml">
+<meta property="og:image" content="https://chipintegrity.org/og/edge-research.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chipintegrity.org/og/edge-research.png">
+
+</head>
+<body data-page="edge-research">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>chip<b>integrity</b>.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="learn.html">Learn</a>
+<a href="method.html">Method</a>
+<a href="results.html">Results</a>
+<a href="chips/index.html">Chips</a>
+<a href="edge.html">Edge</a>
+<a href="findings/index.html">Findings</a>
+<a href="run.html">Run it</a>
+<a href="submit.html">Submit</a>
+<a href="about.html">About</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="kicker">EDGE AND ROBOTS, RESEARCH</div><h1>What research says about wrong bits in robot and edge AI</h1><p class="lede">Six recent papers, read for what they mean to someone who builds or deploys robots: what a wrong bit does to a robot's AI model, how often shipped edge accelerators return wrong answers with nobody attacking them, and what has not been measured yet.</p><div class="learnh">ON THIS PAGE YOU WILL LEARN</div><ol class="learn"><li>The difference between a bit flipped on purpose and a chip that gets it wrong by itself</li><li>What each paper measured, with its numbers</li><li>Which questions are still open</li></ol></div>
+<section id="kinds" class="reveal">
+<div class="kicker">RESEARCH, PART 1 OF 4</div>
+<h2>Two ways a bit goes wrong</h2>
+<p class="lede">The papers on this page fall into two groups, and it helps to keep them apart before reading any numbers.</p>
+<div class="grid2">
+<div class="panel"><h3>Someone flips it on purpose</h3><p>Security researchers change bits in a model deliberately, by hammering memory, by pulsing the chip with an electromagnetic probe, or in simulation. Their question is how much damage a wrong bit can do, and how few bits it takes.</p></div>
+<div class="panel"><h3>The chip gets it wrong by itself</h3><p>Reliability researchers look at wrong results that nobody caused: a marginal circuit, heat, an ageing part, a supply voltage set too low, or a software tool that quietly mistranslates the model. Their question is how often it happens and whether anything notices.</p></div>
+</div>
+<p style="margin-top:22px">The first group tells a robot maker what is at stake. The second tells them whether to expect it in normal use. The robot papers below are in the first group. This project measures the second kind, and uses the first to decide where its self-tests should plant faults.</p>
+</section>
+
+<section id="deliberate" class="reveal">
+<div class="kicker">RESEARCH, PART 2 OF 4</div>
+<h2>What a wrong bit does to a robot's model</h2>
+<p class="lede">Three 2026 papers changed bits in robot policies and watched what the robot did.</p>
+<h3>A few chosen bits take task success to zero</h3>
+<p>Gao, Chen, Wu, Zhou, Wang, Ji, Guo and Chen studied <a class="term" href="learn.html#g-bit-flip" data-def="One binary digit changing value. In a floating point number a flipped high bit can change the value by orders of magnitude; a flipped low bit changes it by less than one part in a million.">bit flips</a> in the weights of vision-language-action models, the kind of AI model that turns camera images and an instruction into robot actions. They report that a few flips chosen with the model's own gradients reduce closed-loop task success to 0%, while hundreds of random flips are harmless. How many flips it takes depends on how the model produces its actions: models that output actions directly or as tokens broke with about 1 to 5 flips, and the flow-matching policies needed roughly 100 to 300. On a real robot they report 0 successes in 20 trials under the attack, against 14 of 20 for the clean model and 16 of 20 with random flips.</p>
+<p>Two of their findings matter for anyone testing a chip. The damaging bits are concentrated in a few action-generating layers, and protecting a small share of the weights, 3.1% on one model, kept success at 60% under 100 flips. <a href="https://arxiv.org/abs/2608.15475">arXiv 2608.15475</a></p>
+<h3>Faults injected from outside, on Jetson boards</h3>
+<p>Horvath, Shumailov, Liu, Chmielewski and Batina used electromagnetic <a class="term" href="learn.html#g-fault-injection" data-def="Deliberately corrupting a value to confirm the checks notice. Used here as a self-test on every published row.">fault injection</a> on two NVIDIA boards, a Jetson Orin Nano and a Jetson AGX Thor. The attack needs physical access to the board and no software privileges. They report that the pulses corrupt the model's data in the board's memory and memory interface without crashing the system. With language models, the faults pushed the models into answering requests they normally refuse. With a robot arm running the open SmolVLA policy, the arm made what the authors call abrupt, hazardous lunges. Of 163 model loads they pulsed in the robot experiment, 1.2% crashed and 17% were corrupted, so far more loads were corrupted than crashed. <a href="https://arxiv.org/abs/2611.31129">arXiv 2611.31129</a></p>
+<h3>Bit flips that plant a hidden behaviour</h3>
+<p>Zhao, Liu, Ye and Li asked whether a small, fixed set of bit flips could plant a backdoor in a robot policy with no retraining: a behaviour that stays hidden until a chosen object appears in view. On two models across four benchmark suites they report that the hidden behaviour triggered 90.22% to 100% of the time, while success on ordinary scenes fell by at most 1.5 percentage points. A model changed this way would pass an ordinary accuracy check. <a href="https://arxiv.org/abs/2611.33810">arXiv 2611.33810</a></p>
+</section>
+
+<section id="unprompted" class="reveal">
+<div class="kicker">RESEARCH, PART 3 OF 4</div>
+<h2>Wrong answers that nobody caused</h2>
+<p class="lede">These studies did not attack anything. They ran known computations and checked the answers.</p>
+<h3>Six edge accelerators, five silent failures</h3>
+<p>Robert O'Brien of Deepn Labs compiled seven standard ciphers and hash functions into neural networks, ran them on commercial edge AI accelerators, and checked every output bit against the published standard. A cipher has exactly one right answer, so any wrong bit is unambiguous. The units were a BrainChip AKD1500, two Hailo-8 cards, a MemryX MX3, an AMD XDNA 2 and the VeriSilicon accelerator in an Amlogic A311D, with a SpacemiT K1 processor alongside.</p>
+<p>Most combinations were bit-exact. Five failures were not, and none of the five raised an error or a warning:</p>
+<ol class="plainlist">
+<li>A default setting in one vendor's conversion tool broke the networks, giving 246 wrong results in 256 on two cards.</li>
+<li>One chip intermittently filled its input with zeros.</li>
+<li>The same chip returned wrong output for one cipher, in 1.29% of blocks.</li>
+<li>One network passed the vendor's simulator and failed on the vendor's chip.</li>
+<li>One accelerator returned intermittent wrong outputs in sustained runs, after every exactness test had passed.</li>
+</ol>
+<p>In a 21-hour run on one chip, 56 results in 27 million were wrong. The study also tested whether power draw or the host's telemetry predicted those errors, and found they did not. Its workload is cryptography compiled into networks, which is a different thing from a robot's AI model, but it is the clearest public evidence that shipped edge accelerators and their tools return wrong bits without saying so. <a href="https://eprint.iacr.org/2026/3089">IACR ePrint 2026/3089</a></p>
+<h3>Lower voltage saves battery and costs bits</h3>
+<p>Xie and colleagues studied robots whose planning and control both run on AI models, and start from a trade every battery-powered machine faces: lowering the chip's operating voltage saves energy, and it can introduce bit errors that end in task failures. Their design detects and clears outlier errors in the circuit and adjusts voltage to how much autonomy the task needs, and they report 40.6% average savings in computational energy against a nominal-voltage baseline without losing task quality. <a href="https://arxiv.org/abs/2601.14140">arXiv 2601.14140</a></p>
+<h3>Drones: a corrupted value changes the flight</h3>
+<p>Hsiao and colleagues built MAVFI, a framework that injects <a class="term" href="learn.html#g-silent-error" data-def="A wrong result from a chip with no crash, no error flag and no log entry. The chip does not know it happened.">silent data corruption</a> into the computing pipeline of a small autonomous drone in simulation and measures what happens to the mission: flight time and success rate. They add two low-cost detectors that spot an abnormal value and recover from it, and report that the better one recovered up to all of the failure cases they studied at a computing overhead of no more than 0.0062%. The paper appeared at DATE 2023. <a href="https://arxiv.org/abs/2105.12882">arXiv 2105.12882</a></p>
+</section>
+
+<section id="gap" class="reveal">
+<div class="kicker">RESEARCH, PART 4 OF 4</div>
+<h2>What is still not measured</h2>
+<p class="lede">Each of these studies covers one attack, one workload or one set of boards. Taken together they leave three questions open for anyone who builds on a commercial edge module.</p>
+<div class="grid3">
+<div class="panel"><h3>How often, with nobody attacking?</h3><p>The robot studies show what a wrong bit can do. They do not say how often a healthy-looking board produces one in normal use, at each power mode and temperature.</p></div>
+<div class="panel"><h3>On which boards?</h3><p>Each study picks its own hardware and its own method, so the results cannot be compared across vendors. We have not found a public table that runs one method across edge boards and publishes the raw files.</p></div>
+<div class="panel"><h3>In a robot maker's units?</h3><p>A relative error in a matrix means little on a factory floor. The same error stated as degrees at a joint or millimetres at a gripper is something a safety team can act on.</p></div>
+</div>
+<p>Those three questions are what the <a href="edge.html">edge and robot section</a> of this project is set up to answer, one board at a time, with a result file behind every number. Nothing has been measured on an edge board yet, and this page will be updated as rows arrive.</p>
+<h3>Sources</h3>
+<ul class="plain">
+<li><b>Gao, Chen, Wu, Zhou, Wang, Ji, Guo and Chen, 2026.</b> Bit-Flip Attacks on Vision-Language-Action Models: Action-Decoding Architecture Shapes the Vulnerability. <a href="https://arxiv.org/abs/2608.15475">arxiv.org</a></li>
+<li><b>Horvath, Shumailov, Liu, Chmielewski and Batina, 2026.</b> FATCAT: Fault Injection Attacks Targeting Chip-Level Alignment. <a href="https://arxiv.org/abs/2611.31129">arxiv.org</a></li>
+<li><b>Zhao, Liu, Ye and Li, 2026.</b> FlipVLA: Backdoor Attacks on Vision-Language-Action (VLA) Models Only Through Bit Flips. <a href="https://arxiv.org/abs/2611.33810">arxiv.org</a></li>
+<li><b>O'Brien, 2026.</b> Bit-Exact Symmetric Cryptography on Commercial Edge AI Accelerators: Exactness, Wall-Plug Energy, and Five Silent Failures. <a href="https://eprint.iacr.org/2026/3089">eprint.iacr.org</a></li>
+<li><b>Xie, Qi, Wen, Wan, Dong, Wang, Cai, Liang, Jia, Wang, Wang and Li, 2026.</b> CREATE: Cross-Layer Resilience Characterization and Optimization for Efficient yet Reliable Embodied AI Systems. <a href="https://arxiv.org/abs/2601.14140">arxiv.org</a></li>
+<li><b>Hsiao, Wan, Jia, Ghosal, Mahmoud, Raychowdhury, Brooks, Wei and Reddi, DATE 2023.</b> MAVFI: An End-to-End Fault Analysis Framework with Anomaly Detection and Recovery for Micro Aerial Vehicles. <a href="https://arxiv.org/abs/2105.12882">arxiv.org</a></li>
+<li><b>Shukor et al., 2025.</b> SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics. The open policy used in the Jetson fault injection study. <a href="https://arxiv.org/abs/2506.01844">arxiv.org</a></li>
+</ul>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">chip<b>integrity</b>.org</div><p>Open tests for silent data corruption (SDC) in GPUs and AI chips. MIT licensed. Every number on this site is read from a public result file.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="results.html">Results</a><a href="chips/index.html">Chips</a><a href="edge.html">Edge</a><a href="findings/index.html">Findings</a><a href="run.html">Run it</a><a href="submit.html">Submit</a><a href="about.html">About</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated from the result files on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

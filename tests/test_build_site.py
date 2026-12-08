@@ -243,3 +243,18 @@ def test_driver_and_cuda_versions_are_read_from_the_file(tmp_path):
     chip_map = build_site.chip_rows({"compute": compute})
     page = build_site.chip_page(r["device"], chip_map, {r["file"]: r}, "2026-01-01")
     assert "NVIDIA driver" in page and "580.126.09" in page and "CUDA runtime" in page and "12.8" in page
+
+
+def test_edge_pages_are_built_linked_and_honest_about_what_is_measured():
+    """The edge and robot section is in the nav and the sitemap, its two pages link each other, and while no result
+    file from an edge board exists both pages say that nothing has been measured on one."""
+    assert ("edge", "Edge") in build_site.NAV
+    assert "edge" in build_site.PAGES and "edge-research" in build_site.PAGES
+    docs = pathlib.Path(build_site.ROOT) / "docs"
+    edge, research = (docs / "edge.html").read_text(), (docs / "edge-research.html").read_text()
+    assert 'href="edge-research.html"' in edge and 'href="edge.html"' in research
+    assert "https://chipintegrity.org/edge.html" in (docs / "sitemap.xml").read_text()
+    results = pathlib.Path(build_site.ROOT) / "results"
+    if not any("jetson" in f.name.lower() or "orin" in f.name.lower() for f in results.rglob("*.jsonl")):
+        assert "No edge board has a row on this site yet" in edge
+        assert "Nothing has been measured on an edge board yet" in research

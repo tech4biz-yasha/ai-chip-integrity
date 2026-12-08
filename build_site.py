@@ -931,10 +931,10 @@ def feed(built):
             f'{items[0][0]}T00:00:00Z</updated><author><name>Yasha Khandelwal</name></author>{entries}</feed>\n')
 
 
-# ---- The site: six pages and the chip pages, all through one layout ------------------------------------------
+# ---- The site: its pages and the chip pages, all through one layout - ------------------------------------------
 
 SITE_DIR = os.path.join(ROOT, "site")
-NAV = [("learn", "Learn"), ("method", "Method"), ("results", "Results"), ("chips/index", "Chips"),
+NAV = [("learn", "Learn"), ("method", "Method"), ("results", "Results"), ("chips/index", "Chips"), ("edge", "Edge"),
        ("findings/index", "Findings"), ("run", "Run it"), ("submit", "Submit"), ("about", "About")]
 FINDINGS = [  # newest first: slug, date, title, one-line summary
     ("cumsum-half-precision", "2026-11-26", "Half-precision running sums differ between GPU and CPU in PyTorch",
@@ -978,6 +978,23 @@ PAGES = {
                           "has its own page with the full detail. Nothing here is modelled or estimated.",
                     learn=["Which chips have been measured, and when", "What each probe found on each chip",
                            "Where to download every raw result file"]),
+    "edge": dict(kicker="EDGE AND ROBOTS", h1="Edge and robot AI chips",
+                 title="Silent errors in edge and robot AI chips | Chip Integrity",
+                 intro="Robots, mobile robots and drones now run AI models on a small chip inside the machine. If that chip "
+                       "returns a wrong number, the machine acts on it. This page explains why edge boards need their own "
+                       "test conditions, what the suite records on one, how to run it on a Jetson, and where the work stands.",
+                 learn=["Why a silent error matters more on a robot than on a server",
+                        "What makes an edge board different: power modes, heat, shared memory and error reporting",
+                        "What the suite records on a board, and how to run it on a Jetson",
+                        "What published research shows, and which parts of this section have results so far"]),
+    "edge-research": dict(kicker="EDGE AND ROBOTS, RESEARCH",
+                          h1="What research says about wrong bits in robot and edge AI",
+                          title="Research on silent errors and bit flips in robot and edge AI chips | Chip Integrity",
+                          intro="Six recent papers, read for what they mean to someone who builds or deploys robots: what "
+                                "a wrong bit does to a robot's AI model, how often shipped edge accelerators return wrong "
+                                "answers with nobody attacking them, and what has not been measured yet.",
+                          learn=["The difference between a bit flipped on purpose and a chip that gets it wrong by itself",
+                                 "What each paper measured, with its numbers", "Which questions are still open"]),
     "run": dict(kicker="TAKE PART", h1="Test your own chip", title="Run it on your chip | Chip Integrity",
                 intro="The same tests run on an NVIDIA GPU, an Apple GPU or a CPU with one command. This page shows how to "
                       "install and run them, and what is planned next.",
