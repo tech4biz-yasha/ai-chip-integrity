@@ -219,3 +219,17 @@ def test_output_matches_official_ocp_schema(tmp_path):
     _, _, out = run_model(tmp_path, "--inject", "2", dtypes="fp32,bf16")
     for obj in load(out):
         validator.validate(obj)
+
+
+def test_the_repo_root_kernels_wrapper_is_hidden_from_transformers(monkeypatch):
+    """Recent transformers releases look for an optional package called kernels; the wrapper in the repo root must
+    not be taken for it. A package of that name from anywhere else is left alone."""
+    monkeypatch.delitem(sys.modules, "kernels", raising=False)
+    monkeypatch.syspath_prepend(str(ROOT))
+    probe._hide_the_kernels_wrapper()
+    assert sys.modules["kernels"] is None
+    other = type(sys)("kernels")
+    other.__file__ = "/somewhere/else/kernels/__init__.py"
+    monkeypatch.setitem(sys.modules, "kernels", other)
+    probe._hide_the_kernels_wrapper()
+    assert sys.modules["kernels"] is other

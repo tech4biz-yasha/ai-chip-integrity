@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-model.py  -  AI Chip Integrity Suite, full model forward pass (probe 4) v0.1.3
+model.py  -  AI Chip Integrity Suite, full model forward pass (probe 4) v0.1.4
 
 Runs a small open language model on the chip and checks it three ways, with a float64 copy of the same model
 on the CPU as the reference. The matrix multiplies are where a wrong answer is made, and a bound carried through
@@ -43,6 +43,7 @@ Output: OCP Test & Validation JSON, one object per line, written to --out.
 import argparse
 import copy
 import hashlib
+import importlib.util
 import json
 import os
 import random
@@ -60,7 +61,7 @@ from chip_integrity import arith  # noqa: E402
 from chip_integrity import counters  # noqa: E402
 from chip_integrity import screen  # noqa: E402
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 DEFAULT_MODEL = "Qwen/Qwen2.5-0.5B"
 TINY = "tiny"
 DEFAULT_DTYPES = {"cuda": "bf16,fp16,fp32", "mps": "fp16,fp32", "cpu": "fp32"}
@@ -91,7 +92,25 @@ PROMPTS = [
 
 # ----------------------------------------------------------------------------------------------- loading
 
+def _hide_the_kernels_wrapper():
+    """In a clone, the repo root holds kernels.py, the small wrapper that keeps `python kernels.py` working. Recent
+    transformers releases look for an optional package that is also called kernels, find the wrapper when the repo
+    root is on the import path, and fail importing names it does not have. Marking the name as not importable makes
+    transformers take its ordinary path. Nothing is done when kernels resolves to anything other than that wrapper."""
+    wrapper = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kernels.py")
+    loaded = sys.modules.get("kernels", False)
+    if loaded is None:
+        return
+    try:
+        origin = loaded.__file__ if loaded else importlib.util.find_spec("kernels").origin
+    except (AttributeError, ImportError, ValueError):
+        return
+    if origin and os.path.abspath(origin) == wrapper:
+        sys.modules["kernels"] = None
+
+
 def _transformers():
+    _hide_the_kernels_wrapper()
     try:
         import transformers
     except ImportError:
