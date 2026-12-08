@@ -14,6 +14,7 @@ import types
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from chip_integrity import memcheck  # noqa: E402
+from chip_integrity import platforminfo  # noqa: E402
 
 BASE = ["--device", "cpu", "--gb", "0.004", "--dwell", "0"]   # about 4 MB, 1 M words
 
@@ -177,6 +178,29 @@ def test_mps_total_bytes_falls_back_when_torch_cannot_report_it(monkeypatch):
     assert memcheck.mps_total_bytes() == 2 * 2 ** 30
     monkeypatch.setattr(torch.mps, "recommended_max_memory", lambda: 12345, raising=False)
     assert memcheck.mps_total_bytes() == 12345
+
+
+def test_shared_memory_device_gets_a_smaller_budget(monkeypatch):
+    """A Jetson module: the GPU's memory is the system's memory, so the sweep leaves room for the system."""
+    cuda = torch.device("cuda", 0)
+    monkeypatch.setattr(torch.cuda, "mem_get_info", lambda dev: (10 * 2 ** 30, 16 * 2 ** 30))
+    monkeypatch.setattr(platforminfo, "shares_system_memory", lambda dev: False)
+    assert memcheck.memory_budget_bytes(cuda, None, 0.8) == 8 * 2 ** 30
+    monkeypatch.setattr(platforminfo, "shares_system_memory", lambda dev: True)
+    assert memcheck.memory_budget_bytes(cuda, None, 0.8) == int(10 * 2 ** 30 * 0.8 * 0.6)
+    assert memcheck.memory_budget_bytes(cuda, 2, 0.8) == 2 * 2 ** 30          # an explicit --gb is taken as given
+
+
+def test_shared_memory_cap_is_written_into_the_run_parameters(tmp_path, monkeypatch):
+    def params(path, extra):
+        assert memcheck.main(["--device", "cpu", "--dwell", "0", "--chunk-mb", "1", "--out", str(path)] + extra) == 0
+        return next(o["testRunArtifact"]["testRunStart"]["parameters"] for o in strict_load(path)
+                    if "testRunStart" in o.get("testRunArtifact", {}))
+    monkeypatch.setattr(memcheck, "memory_budget_bytes", lambda dev, gb, fraction: 4 * 2 ** 20)
+    assert "shared_memory_factor" not in params(tmp_path / "a.jsonl", [])
+    monkeypatch.setattr(platforminfo, "shares_system_memory", lambda dev: True)
+    assert params(tmp_path / "b.jsonl", [])["shared_memory_factor"] == 0.6
+    assert "shared_memory_factor" not in params(tmp_path / "c.jsonl", ["--gb", "0.004"])
 
 
 def test_pattern_values_do_not_depend_on_bit_shifts():

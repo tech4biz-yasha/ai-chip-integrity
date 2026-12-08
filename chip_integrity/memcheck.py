@@ -31,10 +31,12 @@ import torch
 import ocptv.output as tv  # noqa: E402
 
 from chip_integrity import counters  # noqa: E402
+from chip_integrity import platforminfo  # noqa: E402
 
 from chip_integrity.screen import FileWriter, pick_device, device_label, add_software_infos
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
+SHARED_MEMORY_FACTOR = 0.6     # on memory shared with the operating system, test this share of the usual budget
 WORD = 4
 MAX_RECORD = 1000
 PATTERNS = ["zeros", "ones", "aaaa", "5555", "hash", "hash_inv"]
@@ -89,9 +91,11 @@ def memory_budget_bytes(dev, gb_arg, fraction):
         return int(gb_arg * 2 ** 30)
     if dev.type == "cuda":
         free, total = torch.cuda.mem_get_info(dev)
+        if platforminfo.shares_system_memory(dev):       # a Jetson module: the GPU's memory is the system's memory
+            return int(free * fraction * SHARED_MEMORY_FACTOR)
         return int(free * fraction)
     if dev.type == "mps":
-        return int(mps_total_bytes() * fraction * 0.6)   # unified or shared memory, leave room for macOS
+        return int(mps_total_bytes() * fraction * SHARED_MEMORY_FACTOR)   # unified or shared memory, leave room for macOS
     return 2 * 2 ** 30
 
 
@@ -201,6 +205,8 @@ def main(argv=None):
     rng = random.Random(args.seed)
     chunk_bytes = args.chunk_mb * 2 ** 20
     budget = memory_budget_bytes(dev, args.gb, args.fraction)
+    shared = ({"shared_memory_factor": SHARED_MEMORY_FACTOR}
+              if args.gb is None and platforminfo.shares_system_memory(dev) else {})
     if budget < chunk_bytes:
         chunk_bytes = max(WORD * 1024, (budget // WORD) * WORD)
     chunks, got = allocate(dev, budget, chunk_bytes)
@@ -214,7 +220,7 @@ def main(argv=None):
     run = tv.TestRun(name="ai-chip-integrity-memcheck", version=VERSION,
                      parameters={"device": str(dev), "bytes_tested": got, "chunk_mb": args.chunk_mb,
                                  "dwell_s": args.dwell, "passes": args.passes, "seed": args.seed,
-                                 "inject": args.inject})
+                                 "inject": args.inject, **shared})
     dut = tv.Dut(id=socket.gethostname())
     hw = dut.add_hardware_info(name=device_label(dev))
     add_software_infos(dut, dev)

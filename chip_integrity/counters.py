@@ -1,5 +1,5 @@
 """
-counters.py  -  AI Chip Integrity Suite, error counter cross-check (probe 11) v0.1.1
+counters.py  -  AI Chip Integrity Suite, error counter cross-check (probe 11) v0.1.2
 
 Every probe reads the chip's own error counters at the start and the end of its run and records them in an
 extra step, device_error_counters. Then it asks the question a silent error raises: did the hardware notice?
@@ -15,23 +15,34 @@ extra step, device_error_counters. Then it asks the question a silent error rais
   ecc-off                    ECC is switched off on this device, so its memory error counters cannot move and
                              their silence proves nothing (most consumer cards ship this way); the probes' own
                              checks still stand
-  counters-unavailable       no NVIDIA management library, or a device without these counters (Apple, CPU)
+  counters-unavailable       no NVIDIA management library, or a device without these counters (Apple, CPU,
+                             or an embedded board whose memory has no ECC)
 
 On NVIDIA GPUs the counters come from NVML (the nvidia-ml-py package): volatile ECC counts since the driver
 loaded, corrected and uncorrected, remapped memory rows (A100 and newer) and retired pages (older parts), plus
 temperature, SM clock and power for context. Counters a device does not support are left out rather than
 reported as zero.
+
+An embedded module such as a Jetson has no memory of its own: the GPU works in the system's memory, and the NVIDIA
+management library there reports no ECC counters. On such a device, when NVML gives nothing, the counters fall back
+to the Linux kernel's EDAC counts for system memory, corrected and uncorrected since boot, with the GPU thermal zone
+for context. Where the kernel has no EDAC memory controller (memory without ECC) the verdict stays
+counters-unavailable.
 """
 
 import importlib
 
 import ocptv.output as tv
 
-VERSION = "0.1.1"
+from chip_integrity import platforminfo
+
+VERSION = "0.1.2"
 STEP_NAME = "device_error_counters"
 DELTA_KEYS = ["ecc_corrected_volatile", "ecc_uncorrected_volatile", "remapped_rows_corrected",
-              "remapped_rows_uncorrected", "retired_pages_single_bit", "retired_pages_double_bit"]
-UNCORRECTED_KEYS = {"ecc_uncorrected_volatile", "remapped_rows_uncorrected", "retired_pages_double_bit"}
+              "remapped_rows_uncorrected", "retired_pages_single_bit", "retired_pages_double_bit",
+              "edac_corrected", "edac_uncorrected"]
+UNCORRECTED_KEYS = {"ecc_uncorrected_volatile", "remapped_rows_uncorrected", "retired_pages_double_bit",
+                    "edac_uncorrected"}
 CONTEXT_KEYS = ["temperature_c", "sm_clock_mhz", "power_w"]
 
 
@@ -68,6 +79,24 @@ def snapshot(dev):
     """Read every counter this device supports. Returns None when no counters can be read."""
     if getattr(dev, "type", None) != "cuda":
         return None
+    return _nvml_snapshot(dev) or _edac_snapshot(dev)
+
+
+def _edac_snapshot(dev):
+    """The kernel's memory error counts, for a device that works in system memory. None anywhere else."""
+    if not platforminfo.shares_system_memory(dev):
+        return None
+    counts = platforminfo.edac_counts()
+    if counts is None:
+        return None
+    s = {"edac_corrected": counts[0], "edac_uncorrected": counts[1]}
+    temp = platforminfo.gpu_temperature_c()
+    if temp is not None:
+        s["temperature_c"] = temp
+    return s
+
+
+def _nvml_snapshot(dev):
     nv = _nvml()
     if nv is None:
         return None

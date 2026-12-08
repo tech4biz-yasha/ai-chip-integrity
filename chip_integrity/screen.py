@@ -46,6 +46,7 @@ import ocptv.output as tv  # noqa: E402
 
 from chip_integrity import arith  # noqa: E402
 from chip_integrity import counters  # noqa: E402
+from chip_integrity import platforminfo  # noqa: E402
 
 VERSION = "0.3.4"
 
@@ -148,8 +149,10 @@ def software_versions(dev):
 
 
 def add_software_infos(dut, dev):
+    """Called by every probe: the software versions, and on an embedded board how the board was set up."""
     for name, version in software_versions(dev):
         dut.add_software_info(name=name, version=version)
+    platforminfo.add_platform_infos(dut)
 
 
 def lock_down_math(dev):

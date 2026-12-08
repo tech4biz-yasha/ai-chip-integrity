@@ -15,6 +15,7 @@ import torch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import build_site  # noqa: E402
 from chip_integrity import counters  # noqa: E402
+from chip_integrity import platforminfo  # noqa: E402
 from chip_integrity import screen  # noqa: E402
 
 
@@ -103,6 +104,59 @@ def test_snapshot_reads_what_the_device_supports(nvml):
 def test_missing_library_reads_as_unavailable(monkeypatch):
     monkeypatch.setitem(sys.modules, "pynvml", None)              # import fails, as on a Mac
     assert counters.snapshot(torch.device("cuda", 0)) is None
+
+
+@pytest.fixture
+def shared_memory_board(tmp_path, monkeypatch):
+    """A device that works in system memory, with no NVIDIA management library and a made-up tree of system files."""
+    monkeypatch.setitem(sys.modules, "pynvml", None)
+    monkeypatch.setattr(platforminfo, "shares_system_memory", lambda dev: getattr(dev, "type", None) == "cuda")
+    monkeypatch.setattr(platforminfo, "ROOT", str(tmp_path))
+
+    def put(rel, text):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text(text)
+    return put
+
+
+def test_shared_memory_device_falls_back_to_kernel_counts(shared_memory_board):
+    assert counters.snapshot(torch.device("cuda", 0)) is None            # no EDAC controller: memory without ECC
+    shared_memory_board("sys/devices/system/edac/mc/mc0/ce_count", "4\n")
+    shared_memory_board("sys/devices/system/edac/mc/mc0/ue_count", "0\n")
+    shared_memory_board("sys/class/thermal/thermal_zone0/type", "gpu-thermal\n")
+    shared_memory_board("sys/class/thermal/thermal_zone0/temp", "52500\n")
+    assert counters.snapshot(torch.device("cuda", 0)) == {"edac_corrected": 4, "edac_uncorrected": 0, "temperature_c": 52.5}
+    assert counters.snapshot(torch.device("cpu")) is None
+
+
+def test_kernel_counts_are_not_used_when_the_device_has_its_own_memory(shared_memory_board, monkeypatch):
+    shared_memory_board("sys/devices/system/edac/mc/mc0/ce_count", "4\n")
+    shared_memory_board("sys/devices/system/edac/mc/mc0/ue_count", "0\n")
+    monkeypatch.setattr(platforminfo, "shares_system_memory", lambda dev: False)
+    assert counters.snapshot(torch.device("cuda", 0)) is None
+
+
+def test_management_library_counters_win_over_kernel_counts(shared_memory_board, monkeypatch):
+    shared_memory_board("sys/devices/system/edac/mc/mc0/ce_count", "4\n")
+    shared_memory_board("sys/devices/system/edac/mc/mc0/ue_count", "0\n")
+    monkeypatch.setitem(sys.modules, "pynvml", FakeNVML())
+    assert "edac_corrected" not in counters.snapshot(torch.device("cuda", 0))
+
+
+@pytest.mark.parametrize("move, probe_ok, verdict, ok", [
+    ({}, True, "counters-quiet", True),
+    ({}, False, "silent-error-confirmed", False),
+    ({"edac_corrected": 1}, True, "corrected-during-run", True),
+    ({"edac_corrected": 1}, False, "hardware-noticed", False),
+    ({"edac_uncorrected": 1}, True, "uncorrected-during-run", False),
+])
+def test_cross_check_verdicts_on_kernel_counts(move, probe_ok, verdict, ok):
+    before = {"edac_corrected": 4, "edac_uncorrected": 0, "temperature_c": 52.5}
+    after = dict(before)
+    for k, d in move.items():
+        after[k] += d
+    got, got_ok, msg, _ = counters.judge(before, after, probe_ok, False)
+    assert (got, got_ok) == (verdict, ok), msg
 
 
 @pytest.mark.parametrize("move, probe_ok, injected, verdict, ok", [

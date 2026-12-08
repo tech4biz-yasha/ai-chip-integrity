@@ -6,3 +6,6 @@ build/
 *.egg-info/
 chip-integrity-results/
 chip-integrity-quick/
+.venv/
+.DS_Store
+__pycache__/
