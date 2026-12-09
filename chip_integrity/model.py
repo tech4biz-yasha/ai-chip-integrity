@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-model.py  -  AI Chip Integrity Suite, full model forward pass (probe 4) v0.1.4
+model.py  -  AI Chip Integrity Suite, full model forward pass (probe 4) v0.1.5
 
 Runs a small open language model on the chip and checks it three ways, with a float64 copy of the same model
 on the CPU as the reference. The matrix multiplies are where a wrong answer is made, and a bound carried through
@@ -61,7 +61,7 @@ from chip_integrity import arith  # noqa: E402
 from chip_integrity import counters  # noqa: E402
 from chip_integrity import screen  # noqa: E402
 
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 DEFAULT_MODEL = "Qwen/Qwen2.5-0.5B"
 TINY = "tiny"
 DEFAULT_DTYPES = {"cuda": "bf16,fp16,fp32", "mps": "fp16,fp32", "cpu": "fp32"}
@@ -109,7 +109,16 @@ def _hide_the_kernels_wrapper():
         sys.modules["kernels"] = None
 
 
+def _keep_hub_kernels_out():
+    """Recent transformers releases can swap layers of a loaded model for optimised kernels fetched from the Hub,
+    and do so by default. This probe has to check the layers the checkpoint describes, the same on every chip, and
+    loading must not depend on an optional package, so the switch is turned off before transformers is imported.
+    A value already set by the person running the probe is left as it is."""
+    os.environ.setdefault("USE_HUB_KERNELS", "NO")
+
+
 def _transformers():
+    _keep_hub_kernels_out()
     _hide_the_kernels_wrapper()
     try:
         import transformers

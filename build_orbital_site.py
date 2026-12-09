@@ -193,23 +193,71 @@ def reveal(body):
     return re.sub(r'<section id="([a-z0-9-]+)">', r'<section id="\1" class="reveal">', body)
 
 
+COLUMN_ORDER = ("compute", "memory", "weights", "power", "heat", "altitude", "energy")   # between label and source file
+FAULT_MODELS = {"sullivan-micro-2021-table-1": "Sullivan et al., MICRO 2021"}
+
+
+def read_run(path):
+    """(device name, run name, run parameters, {step name: (measurements, verdict)}) of one OCP result file."""
+    device, run_name, params, steps, names = "", "", {}, {}, {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            start = obj.get("testRunArtifact", {}).get("testRunStart")
+            if start:
+                infos = start.get("dutInfo", {}).get("hardwareInfos", [])
+                device = infos[0].get("name", "") if infos else ""
+                run_name, params = start.get("name", ""), start.get("parameters", {})
+            a = obj.get("testStepArtifact")
+            if not a:
+                continue
+            sid = a.get("testStepId")
+            if "testStepStart" in a:
+                names[sid] = a["testStepStart"]["name"]
+                steps[names[sid]] = [{}, None]
+            elif "measurement" in a and sid in names:
+                steps[names[sid]][0][a["measurement"]["name"]] = a["measurement"].get("value")
+            elif "diagnosis" in a and sid in names:
+                steps[names[sid]][1] = a["diagnosis"].get("verdict")
+    return device, run_name, params, steps
+
+
+def memory_cell(params, steps):
+    """The Memory cell of a memory-fault campaign file: per precision, how many planted faults changed the answer and
+    who saw them. Only a precision whose campaign finished is shown, and nothing is shown for a file without one."""
+    lines = []
+    for name, (m, verdict) in steps.items():
+        if not name.startswith("memfault_") or name == "memfault_summary" or verdict != "campaign-complete":
+            continue
+        lines.append(f'<b>{esc(name[len("memfault_"):])}</b>: {m["outcome_answer_changed"]} of {m["trials"]} planted '
+                     f'faults changed the answer; the read-back saw {m["readback_detected"]}; the multiply check flagged '
+                     f'{m["multiply_check_flagged"]} of the {m["multiply_check_runs"]} whose numbers changed')
+    if not lines:
+        return ""
+    source = FAULT_MODELS.get(params.get("fault_model"), params.get("fault_model", ""))
+    return "<br>".join(lines) + f'<span class="sub">{esc(str(params.get("model", "")))} · fault shapes: {esc(str(source))}</span>'
+
+
 def table_rows():
     """One row per result file under results/orbital/. A file's label is the folder it sits in, so a row cannot carry
-    a label its file does not have. With no files, the table says so."""
+    a label its file does not have, and a file that states a different label of its own is left out. A cell is filled
+    only from a kind of file this builder knows how to read; every other cell stays empty. With no files, the table
+    says so."""
     rows = []
     for label in LABELS:
         for path in sorted(glob.glob(os.path.join(RESULTS, label, "*.jsonl"))):
             rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
-            device = ""
-            with open(path, encoding="utf-8") as f:
-                for line in f:
-                    start = json.loads(line).get("testRunArtifact", {}).get("testRunStart") if line.strip() else None
-                    if start:
-                        infos = start.get("dutInfo", {}).get("hardwareInfos", [])
-                        device = infos[0].get("name", "") if infos else ""
-                        break
+            device, run_name, params, steps = read_run(path)
+            cells = dict.fromkeys(COLUMN_ORDER, "")
+            if run_name == "ai-chip-integrity-memfault":
+                if params.get("label") != label:        # the file says what it is; it is not shown under another label
+                    continue
+                cells["memory"] = memory_cell(params, steps)
             link = f'<a href="{build_site.REPO}/blob/main/{rel}">{esc(os.path.basename(path))}</a>'
-            rows.append(f"<tr><td>{esc(device)}</td><td>{label}</td>" + "<td></td>" * (TABLE_COLUMNS - 3) + f"<td>{link}</td></tr>")
+            rows.append(f"<tr><td>{esc(device)}</td><td>{label}</td>" + "".join(f"<td>{cells[c]}</td>" for c in COLUMN_ORDER)
+                        + f"<td>{link}</td></tr>")
     if not rows:
         return (f'<tr><td colspan="{TABLE_COLUMNS}">No rows yet. No injected, chamber, beam or orbit result file has been '
                 f'published. This table fills only from result files.</td></tr>')

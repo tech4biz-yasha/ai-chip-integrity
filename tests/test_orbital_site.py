@@ -17,12 +17,22 @@ import build_orbital_site as orbital  # noqa: E402
 import build_site  # noqa: E402
 import orbital_scene  # noqa: E402
 
-OUT = pathlib.Path(orbital.OUT)
+OUT = None            # set by the fixture: the site is built into a temporary folder, never into docs-orbital/
 
 
 @pytest.fixture(scope="module", autouse=True)
-def built():
-    orbital.main()
+def built(tmp_path_factory):
+    """Build once into a temporary folder. The committed docs-orbital/ is left alone, so running the tests on a
+    machine without Pillow cannot remove its share images."""
+    global OUT
+    kept = orbital.OUT
+    orbital.OUT = str(tmp_path_factory.mktemp("docs-orbital"))
+    OUT = pathlib.Path(orbital.OUT)
+    try:
+        orbital.main()
+        yield
+    finally:
+        orbital.OUT = kept
 
 
 def pages():
@@ -68,6 +78,50 @@ def test_the_table_fills_only_from_result_files(tmp_path, monkeypatch):
     rows = orbital.table_rows()
     assert rows.count("<tr>") == 1 and "<td>Example Chip</td><td>beam</td>" in rows and "example.jsonl" in rows
     assert rows.count("<td></td>") == orbital.TABLE_COLUMNS - 3       # cells with no file behind them stay empty
+
+
+def memfault_file(path, label="injected", verdict="campaign-complete"):
+    """An invented memory-fault campaign file with the measurements the table reads."""
+    def step(sid, name, measurements, v):
+        out = [{"testStepArtifact": {"testStepId": sid, "testStepStart": {"name": name}}}]
+        out += [{"testStepArtifact": {"testStepId": sid, "measurement": {"name": k, "value": val}}}
+                for k, val in measurements.items()]
+        return out + [{"testStepArtifact": {"testStepId": sid, "diagnosis": {"verdict": v}}}]
+    objs = [{"testRunArtifact": {"testRunStart": {
+        "name": "ai-chip-integrity-memfault", "dutInfo": {"hardwareInfos": [{"name": "Example <Chip>"}]},
+        "parameters": {"label": label, "model": "example/model", "fault_model": "sullivan-micro-2021-table-1"}}}}]
+    objs += step("0", "memfault_fp16", {"trials": 210, "outcome_answer_changed": 17, "readback_detected": 210,
+                                        "multiply_check_runs": 90, "multiply_check_flagged": 2}, verdict)
+    objs += step("1", "memfault_bf16", {"trials": 0}, "nondeterministic-kernel")
+    objs += step("2", "memfault_summary", {"trials": 210}, verdict)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(json.dumps(o) for o in objs) + "\n")
+
+
+def test_a_memory_fault_file_fills_the_memory_cell_and_no_other(tmp_path, monkeypatch):
+    monkeypatch.setattr(orbital, "RESULTS", str(tmp_path))
+    memfault_file(tmp_path / "injected" / "example_memfault.jsonl")
+    rows = orbital.table_rows()
+    assert rows.count("<tr>") == 1 and "<td>Example &lt;Chip&gt;</td><td>injected</td>" in rows
+    assert "<b>fp16</b>: 17 of 210 planted faults changed the answer; the read-back saw 210; the multiply check " \
+           "flagged 2 of the 90 whose numbers changed" in rows
+    assert "example/model · fault shapes: Sullivan et al., MICRO 2021" in rows
+    assert "bf16" not in rows                                         # a precision that was not judged is not shown
+    assert rows.count("<td></td>") == orbital.TABLE_COLUMNS - 4       # chip, label, memory and the file are filled
+    cells = re.findall(r"<td>(.*?)</td>", rows, re.S)
+    assert cells[2] == "" and cells[3].startswith("<b>fp16</b>") and all(c == "" for c in cells[4:9])
+
+
+def test_a_memory_fault_file_cannot_fill_a_row_it_has_no_right_to(tmp_path, monkeypatch):
+    """A file that says injected, placed under beam, is left out of the table. A campaign that did not finish keeps
+    its row and shows no figures."""
+    monkeypatch.setattr(orbital, "RESULTS", str(tmp_path))
+    memfault_file(tmp_path / "beam" / "misplaced.jsonl", label="injected")
+    assert "No rows yet" in orbital.table_rows()
+    memfault_file(tmp_path / "injected" / "unfinished.jsonl", verdict="campaign-fault")
+    rows = orbital.table_rows()
+    assert rows.count("<tr>") == 1 and "<td>injected</td>" in rows and "misplaced" not in rows
+    assert "planted faults" not in rows and rows.count("<td></td>") == orbital.TABLE_COLUMNS - 3
 
 
 def test_the_table_header_matches_the_column_count():

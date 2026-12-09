@@ -221,6 +221,17 @@ def test_output_matches_official_ocp_schema(tmp_path):
         validator.validate(obj)
 
 
+def test_hub_kernels_are_switched_off_unless_the_person_running_it_says_otherwise(monkeypatch):
+    """Layers must not be swapped for kernels fetched from the Hub: the probe checks the layers the checkpoint
+    describes, and loading must not depend on an optional package."""
+    monkeypatch.delenv("USE_HUB_KERNELS", raising=False)
+    probe._keep_hub_kernels_out()
+    assert os.environ["USE_HUB_KERNELS"] == "NO"
+    monkeypatch.setenv("USE_HUB_KERNELS", "YES")
+    probe._keep_hub_kernels_out()
+    assert os.environ["USE_HUB_KERNELS"] == "YES"
+
+
 def test_the_repo_root_kernels_wrapper_is_hidden_from_transformers(monkeypatch):
     """Recent transformers releases look for an optional package called kernels; the wrapper in the repo root must
     not be taken for it. A package of that name from anywhere else is left alone."""
