@@ -1,0 +1,83 @@
+<div class="o-film">
+<canvas class="o-3d" aria-hidden="true"></canvas>
+<script type="application/json" id="o-model">{{MODEL}}</script>
+<div class="o-hero">
+<canvas class="o-stars" aria-hidden="true"></canvas>
+<div class="o-limb" aria-hidden="true"></div>
+<div class="o-sat" aria-hidden="true">{{SATELLITE}}</div>
+<div class="o-hero-in">
+<div class="o-kick">Open source. Vendor neutral. Every result a public file.</div>
+<h1>Does AI in orbit still get it right?</h1>
+<p class="o-sub">Radiation testing asks whether a chip survives. This project measures what survival leaves open: while the chip keeps running in orbit, are its answers still correct?</p>
+<div class="ctas"><a class="btn" href="#measure">See what is measured</a><a class="btn ghost" href="learn.html">Why chips go wrong in space</a></div>
+</div>
+<div class="o-scrollcue" aria-hidden="true">Scroll</div>
+</div>
+
+<section class="o-say reveal"><div class="wrap">
+<div class="o-kick">The problem</div>
+<p class="o-big">A particle passes through a chip in orbit. Nothing crashes and no error is raised. <span>One answer is wrong, and nothing on board knows.</span></p>
+<div class="o-fact">
+<div class="o-num" data-count="39">39</div>
+<p>wrong answers in a row from a machine learning accelerator in a 2026 proton test, while the process, the timing, the system log and the memory test all stayed normal. <a href="articles/survives-is-not-right.html">Read what happened in that run</a></p>
+</div>
+</div></section>
+
+<section class="o-stage" id="measure" data-step="0">
+<div class="o-pin">
+<div class="o-copy">
+<div class="o-kick">What we measure</div>
+<div class="o-steps">
+<div class="o-step" data-i="0"><h2>A computer in orbit, taken apart</h2><p>A satellite's computer can return a wrong answer for more than one reason. The table has one column for each place an error can come from. Scroll to take the computer apart.</p></div>
+<div class="o-step" data-i="1"><div class="o-n">01</div><h2>Compute</h2><p>The AI chip runs real model arithmetic. Every result is compared with a reference inside a proven rounding bound, and every run is repeated bit for bit. A particle that changes one result shows up as a count.</p><a href="method.html">How a row is measured</a></div>
+<div class="o-step" data-i="2"><div class="o-n">02</div><h2>Memory</h2><p>Bits are flipped in the model's stored weights and working values. The row records whether the answer changed, whether the checks caught it, and what the chip's own error counters noticed.</p><a href="columns/memory.html">The memory column</a></div>
+<div class="o-step" data-i="3"><div class="o-n">03</div><h2>Weights at rest</h2><p>A model can sit on a drive for months before it runs. This check confirms the weights loaded into memory are bit for bit the ones that were stored.</p><a href="columns/weights-at-rest.html">The weights column</a></div>
+<div class="o-step" data-i="4"><div class="o-n">04</div><h2>Power</h2><p>On most orbits a satellite passes into the Earth's shadow on every lap, and its power moves from panels to batteries. The same checks run while the supply dips inside the board's rated range.</p><a href="columns/power-and-heat.html">The power and heat column</a></div>
+<div class="o-step" data-i="5"><div class="o-n">05</div><h2>Heat</h2><p>The electronics warm in sunlight and cool in shadow. The hours-under-load probe is repeated across hot and cold cycles, with the temperature logged for every window.</p><a href="columns/power-and-heat.html">The power and heat column</a></div>
+<div class="o-step" data-i="6"><div class="o-n">06</div><h2>Altitude</h2><p>Radiation does not begin at the edge of space. The same method covers AI chips on aircraft and drones, so the table runs from the ground, through altitude, to orbit.</p><a href="columns/altitude.html">The altitude column</a></div>
+<div class="o-step" data-i="7"><div class="o-n">07</div><h2>Energy per correct result</h2><p>Power is the scarcest thing on a satellite. This column divides the energy used by the number of answers that were checked and found correct, so wrong answers are not counted as work done.</p><a href="columns/energy.html">The energy column</a></div>
+</div>
+</div>
+<div class="o-scene">{{PAYLOAD}}</div>
+<div class="o-chips" aria-hidden="true"><span>Payload</span><span>Compute</span><span>Memory</span><span>Weights</span><span>Power</span><span>Heat</span><span>Altitude</span><span>Energy</span></div>
+</div>
+</section>
+</div>
+
+<section id="labels" class="reveal"><div class="wrap">
+<div class="o-kick">How results are labelled</div>
+<h2>Four kinds of evidence, never mixed</h2>
+<p class="lede">A fault planted in software, a result from a heat or power test on the bench, a fault caused by a particle beam and a fault seen in orbit are different kinds of evidence. Every row carries one of four labels, and a row never claims more than its label.</p>
+<div class="labels">
+<div><div class="tag inj">Injected</div><h3>Faults planted by software</h3><p>Planted on real hardware, on the ground, shaped like faults measured in a named, published study. Shows how a fault becomes a wrong answer and whether the checks catch it.</p><div class="state">Orbital rows so far: none</div></div>
+<div><div class="tag cham">Chamber</div><h3>Heat and power conditions on the ground</h3><p>The same checks run while temperature or supply voltage is swung under control, the way a satellite's do on every orbit. Shows whether those conditions alone cause wrong answers.</p><div class="state">Rows so far: none</div></div>
+<div><div class="tag beam">Beam</div><h3>Faults from a particle beam</h3><p>The same checks run while a proton, heavy-ion or neutron beam passes through the chip at a test facility. Shows how often real particles produce a wrong answer.</p><div class="state">Rows so far: none</div></div>
+<div><div class="tag orb">Orbit</div><h3>Faults seen in space</h3><p>The same checks run on hardware in orbit, by this project or by an operator who submits the files. Shows what happened in the real environment.</p><div class="state">Rows so far: none</div></div>
+</div>
+<p><a href="method.html">How each kind of row is measured</a> · <a href="articles/four-labels.html">Why the label matters</a> · <a href="table.html">The table</a></p>
+</div></section>
+
+<section id="today" class="reveal"><div class="wrap">
+<div class="o-kick">Where the work stands</div>
+<h2>What exists today, and what does not</h2>
+<div class="grid2">
+<div class="panel"><h3>Measured on the ground</h3><p>The checks behind this site already run on data centre GPUs, and their self-tests plant faults shaped like NVIDIA's own gate-level fault measurements. On a rented RTX 4090 the reference check alone flagged all 294 of those planted faults. Those results, with their files, are on <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">chipintegrity.org</a>.</p></div>
+<div class="panel"><h3>Not measured yet</h3><p>No row on this site comes from a chamber, a beam or orbit, and no row yet replays a published radiation fault pattern. Until a result file exists, this site explains the problem, the method and the published research, and says plainly which is which.</p></div>
+</div>
+<div class="callout"><b>What this site does not claim.</b> There are no chamber, beam or orbit rows yet. Faults planted by software are not proven equal to real radiation, and software cannot reproduce how a memory cell physically fails. Figures quoted from published papers are those papers' figures, read from the source and linked; they are not measurements by this project. Empty cells in the table stay empty.</div>
+</div></section>
+
+<section id="next" class="reveal"><div class="wrap">
+<div class="o-kick">Read on</div>
+<h2>Start with the evidence</h2>
+<div class="grid3">
+{{ARTICLE_CARDS}}
+</div>
+<div class="grid3" style="margin-top:22px">
+<a class="panel chipcard" href="learn.html"><h3>New to the subject</h3><p>What radiation does to a chip, in plain words, and why a correct answer is a separate question from survival.</p></a>
+<a class="panel chipcard" href="research.html"><h3>Checking the evidence</h3><p>The published beam tests of AI accelerators, what each one measured and what it left open.</p></a>
+<a class="panel chipcard" href="landscape.html"><h3>Following the industry</h3><p>Who is putting AI compute in orbit, and what is being said about standards and certification.</p></a>
+</div>
+<p>Operating hardware in orbit, or testing it in a beam? <a href="take-part.html">Run the open suite and submit a row</a>.</p>
+</div></section>
+<a class="o-cta" href="table.html"><span>See the table</span><i aria-hidden="true"></i></a>

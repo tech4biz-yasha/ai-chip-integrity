@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radiation tests of AI accelerators: what has been published | Orbital AI Reliability</title>
+<meta name="description" content="Four published tests put a machine learning accelerator in a particle beam, and two studies measured what hardware faults look like. This page goes through each with its numbers and says what they leave open.">
+<meta name="keywords" content="Google TPU proton test, Zynq UltraScale+ proton irradiation, SAKURA-II heavy ion test, radiation fault model, DSN 2026, orbital AI reliability, AI chips in orbit, orbital data center, space-based AI compute, silent data corruption, radiation effects on GPUs, single-event upset">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://orbitalaireliability.org/research.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital AI Reliability">
+<meta property="og:title" content="Radiation tests of AI accelerators: what has been published | Orbital AI Reliability">
+<meta property="og:description" content="Four published tests put a machine learning accelerator in a particle beam, and two studies measured what hardware faults look like. This page goes through each with its numbers and says what they leave open.">
+<meta property="og:url" content="https://orbitalaireliability.org/research.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/orbital.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Orbital AI Reliability articles" href="feed.xml">
+<meta property="og:image" content="https://orbitalaireliability.org/og/research.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbitalaireliability.org/og/research.png">
+
+</head>
+<body data-page="research">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>orbital<b>ai</b>reliability.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="learn.html">Learn</a>
+<a href="method.html">Method</a>
+<a href="columns.html">Columns</a>
+<a href="table.html">Table</a>
+<a href="research.html" aria-current="page">Research</a>
+<a href="landscape.html">Landscape</a>
+<a href="articles/index.html">Articles</a>
+<a href="take-part.html">Take part</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="kicker">RESEARCH</div><h1>Published beam tests of AI accelerators</h1><p class="lede">Four published tests put a machine learning accelerator in a particle beam, and two studies measured what hardware faults look like. This page goes through each with its numbers and says what they leave open.</p><div class="learnh">ON THIS PAGE YOU WILL LEARN</div><ol class="learn"><li>What each beam test measured, with its numbers</li><li>What real faults look like</li><li>What is still not measured</li></ol></div>
+<section id="beam" class="reveal">
+<div class="kicker">RESEARCH, PART 1 OF 3</div>
+<h2>AI accelerators in a particle beam</h2>
+<p class="lede">Four published tests put a machine learning accelerator in front of a beam. They differ in what they watched for, and that difference is the reason to read them side by side.</p>
+<h3>Google's Trillium TPU under protons</h3>
+<p>Google's paper on a space-based AI system design reports a proton test of its Trillium TPU, with its host server, in a 67 MeV beam at the Crocker Nuclear Laboratory at UC Davis. It calls the result the first published radiation-testing results for such a device. The expected dose for a five-year mission in the orbit they study is about 750 rad. The most sensitive part was the high-bandwidth memory, which showed irregularities from 2 krad, almost three times the mission dose, and the paper reports no hard failures from accumulated dose up to 15 krad on one chip.</p>
+<p>The paper also counts memory errors that the error correction could not repair, and estimates from them roughly one failure in 10 million typical inferences. It reports data mismatches with no error-correction flag in one memory test run. Its focus is whether the device keeps operating and how often its error reporting fires. These figures are from the first version of the paper; its revision notes say the radiation test was run again with improved methods. <a href="https://arxiv.org/abs/2511.19468">arXiv 2511.19468</a></p>
+<h3>An open accelerator on a Zynq UltraScale+ under protons</h3>
+<p>Memon, Papadakis, Graczyk, Swakoń, Grzanka and Kusyk ran an open-source accelerator on a Zynq UltraScale+ board, classifying images with a ResNet-20 network, in proton beams of 20, 40 and 58 MeV at the AIC-144 cyclotron in Kraków. They counted nine events. Seven were functional interrupts that stopped the workload. Two returned wrong classes while the service carried on: three wrong outputs in one block at 40 MeV, and 39 wrong outputs in a row at 58 MeV.</p>
+<p>In the second event every prediction from the 62nd to the 100th read the same class, one that was not among the test images, and the paper records that every availability indicator stayed nominal: the process status, the timing of the outputs, the kernel log and the memory test. The authors are careful to say that their results do not identify where on the board the fault sat. <a href="https://arxiv.org/abs/2609.05249">arXiv 2609.05249</a></p>
+<h3>The same chip family under neutrons</h3>
+<p>Darvishi irradiated a Zynq UltraScale+ board with neutrons while a second board outside the beam served as the reference. Over 2,480,000 correct data transfers he recorded 53 failures: 21 where the system became unavailable, 14 protocol errors the system could detect, and 18 cases of silent data corruption. About a third of the failures gave no sign. <a href="https://arxiv.org/abs/2609.30538">arXiv 2609.30538</a></p>
+<h3>NASA's heavy-ion test of an edge AI accelerator</h3>
+<p>Roffe, Stansberry, Wyrwas, Grosman, Crow and Podder tested the EdgeCortix SAKURA-II accelerator with heavy ions at the Texas A&amp;M cyclotron, and compared the model's output scores with known-good scores, counting any deviation as an upset. Most upsets cleared by the next inference. Some persisted until a reboot, and the report notes models that began consistently predicting incorrect objects. Functional interrupts, mainly in the card's PCIe interface, were the most common effect, and no latch-up or destructive event was seen. The report recommends periodic functional checks in flight and describes itself as a start towards a baseline test for accelerators of this kind. <a href="https://ntrs.nasa.gov/citations/20250009692">NASA/TM-20250009692</a></p>
+</section>
+
+<section id="shapes" class="reveal">
+<div class="kicker">RESEARCH, PART 2 OF 3</div>
+<h2>What a real fault looks like</h2>
+<p class="lede">A software test is only as good as the faults it plants. Two 2026 studies looked closely at the shape of hardware faults, and both found that the single flipped bit is a poor model.</p>
+<h3>Radiation faults land as regions</h3>
+<p>Coelho, Sadati, Chan, Hands, Pattabiraman and Rech tested machine learning accelerators in neutron, proton and heavy-ion beams and report that the faults affect localised rectangular regions of a layer's output. They built a software injector from those measurements and report that it predicts failure rates within 1.7 times the beam results on average, then used it for six million injections to see which layers are most vulnerable. Their result supports using a software injector built from measured fault shapes where a beam is not available. The paper appeared at DSN 2026. <a href="https://blogs.ubc.ca/dependablesystemslab/?p=6416">Summary from the authors' lab</a></p>
+<h3>Hardware faults in a data centre GPU</h3>
+<p>An NVIDIA study by Tung and colleagues ran a gate-level fault injection campaign on a production-class data centre GPU. Half of all corrupted values were set to zero, under 40% of bit-flip corruptions were single-bit, and corrupted outputs repeated at regular spacings. The self-tests in this project's suite plant faults of that shape. <a href="https://arxiv.org/abs/2605.04213">arXiv 2605.04213</a></p>
+</section>
+
+<section id="open" class="reveal">
+<div class="kicker">RESEARCH, PART 3 OF 3</div>
+<h2>What the published work leaves open</h2>
+<p class="lede">Read together, these studies show that wrong answers with healthy status signals are real, and they show how differently each team measured.</p>
+<div class="grid3">
+<div class="panel"><h3>Each test has its own method</h3><p>One team counts memory errors, one compares classes, one compares scores, one compares data transfers. The numbers cannot be put in one table as they stand.</p></div>
+<div class="panel"><h3>Each test covers one device</h3><p>A buyer comparing two chips for the same satellite has two reports written to two designs. We have not found a public table that runs one method across vendors and publishes the raw files.</p></div>
+<div class="panel"><h3>Wrong answers are often a side note</h3><p>Reports are organised around dose, latch-up and interrupts. The count of wrong answers that nothing noticed, where it appears, is rarely the headline figure.</p></div>
+</div>
+<p>This project's aim is narrow: one open method for the wrong-answer count, run the same way on every chip, with a file behind every number and a label saying whether the faults were injected, from a beam or from orbit. No such row exists on this site yet.</p>
+<h3>Sources</h3>
+<ul class="plain">
+<li><b>Agüera y Arcas, Beals, Biggs, Bloom, Fischbacher, Gromov, Köster, Pravahan and Manyika, 2025.</b> Towards a future space-based, highly scalable AI infrastructure system design. <a href="https://arxiv.org/abs/2511.19468">arxiv.org</a></li>
+<li><b>Memon, Papadakis, Graczyk, Swakoń, Grzanka and Kusyk, 2026.</b> Proton Irradiation Characterization of an Open-Source ML Accelerator on a Zynq UltraScale+ MPSoC. <a href="https://arxiv.org/abs/2609.05249">arxiv.org</a></li>
+<li><b>Darvishi, 2026.</b> From Routing Delay Shifts to Silent Data Corruption: Neutron-Induced SEU Effects in AXI-Based Zynq UltraScale+ MPSoCs. <a href="https://arxiv.org/abs/2609.30538">arxiv.org</a></li>
+<li><b>Roffe, Stansberry, Wyrwas, Grosman, Crow and Podder, 2025.</b> EdgeCortix SAKURA-II Machine-Learning Accelerator SEE Heavy Ion Test Report, NASA/TM-20250009692. <a href="https://ntrs.nasa.gov/citations/20250009692">ntrs.nasa.gov</a></li>
+<li><b>Coelho, Sadati, Chan, Hands, Pattabiraman and Rech, DSN 2026.</b> Thinking Inside the Box: Injecting Realistic Radiation Faults in ML Accelerators. <a href="https://blogs.ubc.ca/dependablesystemslab/?p=6416">blogs.ubc.ca</a></li>
+<li><b>Tung, Huang, Saxena, Shirvani, Hukerikar, Jain, Tyagi and Gongalore, DSN 2026.</b> The Anatomy of Silent Data Corruption: GPU error pattern study and modeling guidance. <a href="https://arxiv.org/abs/2605.04213">arxiv.org</a></li>
+</ul>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">orbital<b>ai</b>reliability.org</div><p>Open tests for whether AI chips in orbit return the right answers. The orbital part of <a href="https://chipintegrity.org/">chipintegrity.org</a>. MIT licensed. Every row is labelled by how it was measured.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="columns.html">Columns</a><a href="table.html">Table</a><a href="research.html">Research</a><a href="landscape.html">Landscape</a><a href="articles/index.html">Articles</a><a href="take-part.html">Take part</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/orbital.js"></script>
+</body>
+</html>

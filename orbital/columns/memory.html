@@ -1,0 +1,32 @@
+{{INTRO}}
+<section id="what">
+<div class="kicker">WHAT IT IS</div>
+<h2>A memory row for each chip</h2>
+<p class="lede">An AI model lives in memory: its weights sit there for as long as it runs, and the numbers it is working on pass through. This column asks what happens to the model's answers when bits in that memory flip, and whether anything catches it.</p>
+</section>
+
+<section id="why">
+<div class="kicker">WHY IT MATTERS</div>
+<h2>In the one published test of a data centre AI chip, memory was the sensitive part</h2>
+<p>Google put its Trillium TPU in a 67 MeV proton beam and published the result. The part that showed trouble first was the high-bandwidth memory beside the processor: it showed irregularities from 2 krad, against an expected dose of about 750 rad for a five-year mission. The paper also counts memory errors that the error correction could not repair, and in one memory test run it reports data mismatches with no error-correction flag at all. These figures are from the first version of the paper.</p>
+<p>Error correction is the reason memory is usually trusted. It repairs a single flipped bit and reports the ones it cannot repair. The cases that matter for an AI answer are the ones outside that net: several bits flipped at once, a flip in a place the correction does not cover, or a flip the correction does not see.</p>
+</section>
+
+<section id="measured">
+<div class="kicker">WHAT IS MEASURED</div>
+<h2>Flips in stored weights and working values, and who noticed</h2>
+<ol class="plainlist">
+<li>The suite's memory probe writes known patterns across the device memory and reads them back. For this column it runs with planted flips shaped like those in published beam data: single bits and several bits together.</li>
+<li>Flips are planted in a model's stored weights and in the values it is working on, and the row records whether the model's answer changed, and whether the suite's checks detected the change and located it.</li>
+<li>The chip's own error counters are read before and after, so the row shows what the hardware itself noticed next to what the checks noticed.</li>
+</ol>
+<div class="grid2">
+<div class="panel"><h3>The label</h3><p>Injected, until a row is measured in a beam. The row names the published study its flip patterns were taken from.</p></div>
+<div class="panel"><h3>The limit</h3><p>Software can change a stored value. It cannot reproduce how a memory cell physically fails under a particle, so an injected memory row shows consequences and detection, not how often real cells fail.</p></div>
+</div>
+<div class="callout"><b>Where this stands.</b> No row exists for this column yet. The cells in <a href="../table.html">the table</a> stay empty until a result file is published.</div>
+<h3>Sources</h3>
+<ul class="plain">
+<li><b>Agüera y Arcas et al., 2025.</b> Towards a future space-based, highly scalable AI infrastructure system design. <a href="https://arxiv.org/abs/2511.19468">arxiv.org</a></li>
+</ul>
+</section>

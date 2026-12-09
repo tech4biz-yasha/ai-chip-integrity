@@ -1,0 +1,43 @@
+{{INTRO}}
+<section id="task">
+<div class="kicker">TASK 1, PART 1 OF 3</div>
+<h2>What the machine is asked to do</h2>
+<p class="lede">Find the lowest energy a hydrogen molecule can have. It is the smallest chemistry problem that runs the same way on a laptop, a graphics card, a simulator and a real quantum processor, and the exact answer is known.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>System</td><td>The hydrogen molecule, H<sub>2</sub>, with its two atoms 0.735 ångström apart, in the STO-3G basis</td></tr>
+<tr><td>Size on a quantum computer</td><td>2 qubits, using the parity mapping</td></tr>
+<tr><td>Reference answer</td><td>−1.8572750 hartree, from exact diagonalisation</td></tr>
+<tr><td>What counts as correct</td><td>Within 1.6 millihartree of the reference, the standard definition of chemical accuracy</td></tr>
+<tr><td>Method</td><td>Variational quantum eigensolver with a one-parameter circuit and the COBYLA optimiser</td></tr>
+</tbody>
+</table></div>
+<h3>How one run goes</h3>
+<ol class="steps">
+<li><b>Search coarsely.</b> From a random starting angle, the optimiser looks for the neighbourhood of the answer using 1,024 measurement shots per evaluation.</li>
+<li><b>Settle.</b> It continues from there with 65,536 shots per evaluation, since the noise at 1,024 shots is far larger than the tolerance.</li>
+<li><b>Check exactly.</b> The angle it found is evaluated without sampling noise and compared with the reference. The optimiser's own reported value is not trusted, because it reports its luckiest noisy sample.</li>
+<li><b>Retry if wrong.</b> If the answer is outside the tolerance, the run starts again from a new random angle. Every attempt is inside the metered window.</li>
+</ol>
+<p class="note">A shot is one preparation and measurement of the circuit. On a simulator a shot costs a few microseconds of computing; on real quantum hardware each shot takes real time on the machine, which is why every row records the shots it used.</p>
+</section>
+
+<section id="runs">
+<div class="kicker">TASK 1, PART 2 OF 3</div>
+<h2>Every run behind the two rows</h2>
+<p class="lede">Read from {{ENERGY_FILE}}. Each line is one run: the attempts it needed, the shots it used, the metered time and energy, and how far the answer was from the reference.</p>
+{{ENERGY_H2_RUNS}}
+</section>
+
+<section id="limits">
+<div class="kicker">TASK 1, PART 3 OF 3</div>
+<h2>What to keep in mind when reading these numbers</h2>
+<div class="grid2">
+<div class="panel"><h3>The meters cover different things</h3><p>The laptop's meter reads the chip package and leaves out memory, storage, the display and power supply losses. The graphics card's meter reads the card as a whole and leaves out the host processor that runs the optimiser. Each figure is a lower bound, with a different part left out.</p></div>
+<div class="panel"><h3>The task is short</h3><p>A run takes about a third of a second. The source repository notes that the laptop's meter delivers three to four samples a second in practice, so each laptop figure is integrated from about three samples.</p></div>
+<div class="panel"><h3>The first run on the graphics card is a warm-up</h3><p>The first run in a fresh process includes starting the GPU software stack and takes several times longer than the runs after it. It is in the file and in the table, not removed.</p></div>
+<div class="panel"><h3>Ten runs on one small task</h3><p>Ten runs per machine show the shape of the result and are not enough for tight error bars. The task is two qubits, far too small to occupy a large graphics card; the source repository attributes most of that card's energy here to its idle draw and the overhead of launching each small circuit.</p></div>
+</div>
+<p><a href="energy.html">Back to the Energy section</a> · <a href="{{ENERGY_REPO}}">The repository</a></p>
+</section>

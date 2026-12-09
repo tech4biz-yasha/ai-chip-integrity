@@ -1,0 +1,36 @@
+{{INTRO}}
+<section id="question">
+<div class="kicker">ORBITAL, PART 1 OF 3</div>
+<h2>A chip that survives radiation can still return a wrong answer</h2>
+<p class="lede">Radiation testing for space asks whether a part lasts the mission, whether it latches up and how often it resets. Those are questions about survival. The suite asks the one that follows: while the chip keeps running, are its answers correct?</p>
+<div class="grid3">
+<div class="panel"><h3>It has been seen in a beam</h3><p>In a 2026 proton test of a machine learning accelerator, 39 predictions in a row came out wrong while the process, the timing, the system log and the memory test all stayed normal. <a href="https://arxiv.org/abs/2609.05249">Memon et al., arXiv 2609.05249</a></p></div>
+<div class="panel"><h3>It is the same failure as on the ground</h3><p>A wrong result with no crash, no error flag and no log entry is a silent error, the thing every probe on this site is built to catch. In orbit the cause is a particle; the check is the same.</p></div>
+<div class="panel"><h3>It needs one measure across vendors</h3><p>Published radiation tests of AI chips each use their own method on one device. The suite runs one open method on every chip and publishes the files.</p></div>
+</div>
+</section>
+
+<section id="labels">
+<div class="kicker">ORBITAL, PART 2 OF 3</div>
+<h2>Four labels for orbital rows</h2>
+<p class="lede">An orbital row says how its faults arose, and never claims more than that.</p>
+<div class="verdict">
+<div class="v">injected</div><div>Faults planted by software on real hardware on the ground, shaped like faults measured in a named, published study.</div>
+<div class="v">chamber</div><div>Measured on the ground while temperature or supply voltage is swung under control, with no faults planted.</div>
+<div class="v">beam</div><div>Measured under a proton, heavy-ion or neutron beam at a test facility.</div>
+<div class="v">orbit</div><div>Measured on hardware in orbit.</div>
+</div>
+<div class="callout"><b>Where this stands.</b> No orbital row exists yet under any of the four labels. The suite's self-tests already plant faults shaped like NVIDIA's gate-level fault measurements on ground GPUs, which is <a href="findings/nvidia-fault-patterns.html">written up as a finding</a>; replaying radiation fault patterns from beam studies is the next step. The <a href="run.html#roadmap">roadmap</a> places an in-orbit row, next to a proton-beam column, in its fourth stage.</div>
+</section>
+
+<section id="site">
+<div class="kicker">ORBITAL, PART 3 OF 3</div>
+<h2>The orbital work has its own site</h2>
+<p class="lede">Everything about AI chips in space is collected at <a href="{{ORBITAL}}/">{{ORBITAL_NAME}}</a>: the same suite and the same result files, with pages written for people who build, operate or buy computing in orbit.</p>
+<div class="grid3">
+<a class="panel chipcard" href="{{ORBITAL}}/learn.html"><h3>Why chips go wrong in space</h3><p>Where the particles come from and the four things radiation does to a chip, in plain words.</p></a>
+<a class="panel chipcard" href="{{ORBITAL}}/columns.html"><h3>What the orbital table covers</h3><p>Compute, memory, stored weights, power and heat swings, altitude, and energy per correct result.</p></a>
+<a class="panel chipcard" href="{{ORBITAL}}/research.html"><h3>Published beam tests of AI chips</h3><p>What Google, NASA and university teams measured, with their numbers, and what is still open.</p></a>
+</div>
+<p style="margin-top:22px">The ladder across both sites is ground, <a href="edge.html">edge and robots</a>, altitude and orbit: the same checks, moved step by step to harsher conditions.</p>
+</section>

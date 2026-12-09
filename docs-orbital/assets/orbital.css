@@ -1,0 +1,191 @@
+/* The orbital site's look. It loads after the shared style sheet and replaces its colours and headings:
+   black space, large upper-case headings, one electric blue, and wireframe hardware drawings. */
+:root{
+  --bg:#000;--bg2:#05080D;--bg3:#0B1018;--line:#141A24;--line2:#273041;
+  --text:#F2F5FA;--muted:#9AA6B8;--dim:#667085;--blue:#1E9BFF;--wire:rgba(255,255,255,.30);
+}
+html{scroll-padding-top:76px}
+body{background:#000;background-image:none}
+h1,h2{text-transform:uppercase;font-weight:600;letter-spacing:-.03em;line-height:1}
+h1{font-size:clamp(38px,5.4vw,76px);margin:14px 0 22px;max-width:16ch}
+h2{font-size:clamp(26px,3.3vw,46px);margin:12px 0 18px;max-width:22ch}
+h3{letter-spacing:-.01em}
+.kicker,.o-kick{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--blue)}
+.o-kick{margin-bottom:14px}
+.lede{color:var(--muted)}
+.top{background:rgba(0,0,0,.72);border-bottom-color:rgba(255,255,255,.06)}
+#nav a{font-size:13.5px;border-radius:0;letter-spacing:.01em}
+#nav a:hover,#nav a[aria-current]{background:none;color:#fff;box-shadow:inset 0 -2px 0 var(--blue)}
+.gh,.menu{border-radius:0}
+.btn{border-radius:0;text-transform:uppercase;font-size:13px;letter-spacing:.06em;padding:14px 20px;background:var(--blue);color:#00101F}
+.btn.ghost{border-color:rgba(255,255,255,.28)}
+section{border-top-color:var(--line)}
+.pagehead{padding:96px 0 36px}
+.pagehead .lede{font-size:20px;max-width:62ch}
+.pagehead h1{max-width:18ch}
+.panel{background:var(--bg2);border-color:var(--line);transition:border-color .25s}
+.panel:before,.panel:after{display:none}
+.panel:hover{border-color:var(--line2)}
+a.panel:hover{border-color:var(--blue)}
+.chipcard:hover{border-color:var(--blue)}
+.callout{background:var(--bg2);border-left-color:var(--blue)}
+.learn{border-color:var(--line)}
+.foot{background:#000;border-top-color:var(--line)}
+table{font-size:14.5px}
+article.post{max-width:760px}
+article.post h2{font-size:clamp(22px,2.4vw,30px);margin-top:44px;max-width:none}
+article.post p{font-size:18px;line-height:1.75}
+article.post .byline{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em;margin:0 0 26px}
+.grid3+p,.grid2+p,.labels+p,.grid2+.callout,.grid3+.callout,.tablewrap+.callout{margin-top:22px}
+
+/* Wireframe drawings */
+.payload,.sat{width:100%;height:100%;display:block;overflow:visible}
+.payload .f,.sat .f{fill:rgba(30,155,255,.07);stroke:#6FC0FF;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.payload .f.side,.sat .f.side{fill:rgba(30,155,255,.12)}
+.payload .f.side2,.sat .f.side2{fill:rgba(30,155,255,.03)}
+.payload .g,.sat .g{stroke:rgba(111,192,255,.42);stroke-width:.6;fill:none;vector-effect:non-scaling-stroke}
+.payload .guide{stroke:rgba(255,255,255,.22);stroke-width:.6;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.payload .pipe{stroke:#6FC0FF;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.payload .track{stroke:#fff;stroke-width:1.2;stroke-dasharray:420;stroke-dashoffset:420;vector-effect:non-scaling-stroke}
+.payload .burst{fill:none;stroke:#fff;stroke-width:1.4;opacity:0;vector-effect:non-scaling-stroke}
+.payload .flow{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-dasharray:6 8;vector-effect:non-scaling-stroke}
+.payload .lead{fill:none;stroke:rgba(255,255,255,.5);stroke-width:.8;vector-effect:non-scaling-stroke}
+.payload .dot{fill:var(--blue)}
+.payload .lt{fill:#fff;font:600 14px var(--sans);letter-spacing:.04em}
+.payload .ls{fill:var(--muted);font:400 13px var(--sans)}
+.payload .rail,.payload .tick{stroke:rgba(255,255,255,.55);stroke-width:1;vector-effect:non-scaling-stroke}
+.payload .part,.payload .guides,.payload .lab,.payload .fx,.payload .ladder{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.payload .lab,.payload .fx,.payload .ladder{opacity:0}
+
+/* Hero */
+.o-hero{position:relative;min-height:calc(100vh - 56px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.o-stars{position:absolute;inset:0;width:100%;height:100%}
+.o-limb{position:absolute;left:-30%;right:-10%;bottom:-118vh;height:150vh;border-radius:50%;background:radial-gradient(closest-side,#000 96.6%,rgba(30,120,255,.55) 98.4%,rgba(30,120,255,.12) 99.4%,transparent 100%);box-shadow:0 -40px 160px -40px rgba(30,110,255,.35) inset}
+.o-hero-in{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:60px 28px 120px}
+.o-hero h1{font-size:clamp(42px,7.4vw,104px);max-width:11ch;margin:10px 0 24px}
+.o-sub{font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#C9D2E0;max-width:46ch;margin:0 0 30px}
+.o-hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.o-sat{position:absolute;z-index:1;right:-10%;top:9%;width:min(50vw,820px);aspect-ratio:760/420;transform:rotate(-8deg);animation:o-float 14s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(30,155,255,.35))}
+@keyframes o-float{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-6.5deg) translateY(-16px)}}
+.o-scrollcue{position:absolute;z-index:2;left:28px;bottom:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.o-scrollcue:after{content:"";display:inline-block;width:46px;height:1px;background:var(--dim);margin-left:12px;vertical-align:middle;animation:o-cue 2.4s ease-in-out infinite;transform-origin:left}
+@keyframes o-cue{0%,100%{transform:scaleX(.3)}50%{transform:scaleX(1)}}
+
+/* The statement and the figure */
+.o-say{padding:120px 0}
+.o-big{font-size:clamp(26px,3.3vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:500;color:var(--dim);max-width:24ch!important;margin:0 0 56px}
+.o-big span{color:#fff}
+.o-fact{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;border-top:1px solid var(--line);padding-top:36px;max-width:860px}
+.o-num{font-size:clamp(84px,11vw,168px);font-weight:600;letter-spacing:-.05em;line-height:.9;color:var(--blue);font-variant-numeric:tabular-nums;min-width:1.9ch}
+.o-fact p{color:var(--muted);font-size:18px;margin:0}
+
+/* The scene that comes apart on scroll */
+.o-stage{position:relative;border-top:1px solid var(--line);padding:0}
+.o-pin{display:grid;grid-template-columns:1fr;gap:0;padding:72px 28px;max-width:1280px;margin:0 auto}
+.o-scene{aspect-ratio:1200/680;max-height:70vh}
+.o-step{padding:26px 0;border-top:1px solid var(--line)}
+.o-step h2{font-size:clamp(28px,3.6vw,54px);margin:6px 0 14px}
+.o-step p{color:#C9D2E0;font-size:18px;max-width:40ch;margin:0 0 14px}
+.o-step a{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.o-n{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.o-chips{display:none}
+.ojs .o-pin{position:sticky;top:0;height:100vh;grid-template-columns:minmax(300px,.72fr) 1.5fr;align-items:center;gap:20px;padding:76px 28px 84px}
+.ojs .o-copy{position:relative;z-index:2}
+.ojs .o-steps{position:relative;min-height:330px}
+.ojs .o-step{position:absolute;inset:0 auto auto 0;width:100%;border:0;padding:0;opacity:0;transform:translateY(26px);pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ojs .o-step.on{opacity:1;transform:none;pointer-events:auto}
+.ojs .o-scene{max-height:78vh;height:78vh;aspect-ratio:auto;filter:drop-shadow(0 0 18px rgba(30,155,255,.22))}
+.ojs .o-chips{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;position:absolute;left:28px;right:230px;bottom:26px}
+.o-chips span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:#0C1016;padding:9px 10px;position:relative;overflow:hidden;white-space:nowrap}
+.o-chips span.done{background:#10233A;color:#9CCBF5}
+.o-chips span.on{background:var(--blue);color:#00101F}
+
+/* which parts are lit at each step (only once the script has taken over) */
+.ojs .o-stage .part .f{fill:rgba(255,255,255,.012);stroke:var(--wire);transition:fill .5s,stroke .5s}
+.ojs .o-stage .part .g{stroke:rgba(255,255,255,.14);transition:stroke .5s}
+.ojs .o-stage .part .pipe{stroke:var(--wire)}
+.ojs .o-stage[data-step="0"] .part .f,
+.ojs .o-stage[data-step="1"] .p-compute .f,.ojs .o-stage[data-step="2"] .p-memory .f,.ojs .o-stage[data-step="3"] .p-weights .f,
+.ojs .o-stage[data-step="4"] .p-power .f,.ojs .o-stage[data-step="4"] .p-wings .f,.ojs .o-stage[data-step="5"] .p-heat .f,
+.ojs .o-stage[data-step="7"] .p-wings .f,.ojs .o-stage[data-step="7"] .p-compute .f{fill:rgba(30,155,255,.16);stroke:#6FC0FF}
+.ojs .o-stage[data-step="0"] .part .g,
+.ojs .o-stage[data-step="1"] .p-compute .g,.ojs .o-stage[data-step="2"] .p-memory .g,.ojs .o-stage[data-step="3"] .p-weights .g,
+.ojs .o-stage[data-step="4"] .p-power .g,.ojs .o-stage[data-step="4"] .p-wings .g,.ojs .o-stage[data-step="5"] .p-heat .g,
+.ojs .o-stage[data-step="7"] .p-wings .g,.ojs .o-stage[data-step="7"] .p-compute .g{stroke:rgba(111,192,255,.6)}
+.ojs .o-stage[data-step="5"] .p-heat .pipe{stroke:#6FC0FF}
+/* step 0: the computer is closed up; from step 1 it is taken apart */
+.ojs .o-stage[data-step="0"] .p-power{transform:translateY(130px)}
+.ojs .o-stage[data-step="0"] .p-board,.ojs .o-stage[data-step="0"] .p-compute,.ojs .o-stage[data-step="0"] .p-memory,.ojs .o-stage[data-step="0"] .p-weights{transform:translateY(196px)}
+.ojs .o-stage[data-step="0"] .p-heat{transform:translateY(256px)}
+.ojs .o-stage[data-step="0"] .guides{opacity:0}
+.ojs .o-stage[data-step="1"] .lab-compute,.ojs .o-stage[data-step="2"] .lab-memory,.ojs .o-stage[data-step="3"] .lab-weights,
+.ojs .o-stage[data-step="4"] .lab-power,.ojs .o-stage[data-step="5"] .lab-heat,.ojs .o-stage[data-step="7"] .lab-energy{opacity:1}
+.ojs .o-stage[data-step="1"] .fx-track{opacity:1}
+.ojs .o-stage[data-step="1"] .track{animation:o-track 2.6s ease-in infinite}
+.ojs .o-stage[data-step="1"] .burst{animation:o-burst 2.6s ease-out infinite}
+@keyframes o-track{0%{stroke-dashoffset:420}45%,100%{stroke-dashoffset:0}}
+@keyframes o-burst{0%,42%{opacity:0;r:2px}50%{opacity:1;r:9px}100%{opacity:0;r:22px}}
+.ojs .o-stage[data-step="7"] .fx-flow{opacity:1}
+.ojs .o-stage[data-step="7"] .flow{animation:o-flow 1.2s linear infinite}
+@keyframes o-flow{to{stroke-dashoffset:-28}}
+.ojs .o-stage[data-step="6"] .ladder{opacity:1}
+.ojs .o-stage[data-step="6"] .part,.ojs .o-stage[data-step="6"] .guides{transform:translate(-190px,-30px) scale(.62);transform-origin:center;transform-box:view-box}
+.ojs .o-stage[data-step="6"] .part .f{stroke:#6FC0FF;fill:rgba(30,155,255,.10)}
+
+/* Labels */
+.labels{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+.labels>div{background:#000;padding:26px 24px 22px;transition:background .25s}
+.labels>div:hover{background:var(--bg2)}
+.labels .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;padding-top:14px;border-top:2px solid currentColor;display:inline-block}
+.labels .tag.inj{color:#1E9BFF}.labels .tag.cham{color:#B79CF2}.labels .tag.beam{color:#F2A53A}.labels .tag.orb{color:#2BD7B3}
+.labels h3{margin:0 0 10px;font-size:19px}.labels p{margin:0;color:var(--muted);font-size:15.5px}
+.labels .state{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+
+/* The link that stays in the corner */
+.o-cta{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:12px;color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.o-cta:hover{text-decoration:none;color:var(--blue)}
+.o-cta i{width:38px;height:38px;background:#1A2230;display:block;position:relative;transition:background .2s}
+.o-cta:hover i{background:var(--blue)}
+.o-cta i:before{content:"";position:absolute;left:13px;top:13px;width:11px;height:11px;border-top:1.5px solid #fff;border-right:1.5px solid #fff}
+.o-cta i:after{content:"";position:absolute;left:12px;top:19px;width:16px;height:1.5px;background:#fff;transform:rotate(-45deg);transform-origin:left}
+
+@media (max-width:1100px){.labels{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .o-sat{width:120vw;right:-38vw;top:auto;bottom:16vh;opacity:.5}
+  .o-hero-in{padding:40px 22px 220px}
+  .o-fact{grid-template-columns:1fr;gap:10px}
+  .ojs .o-pin{grid-template-columns:1fr;grid-template-rows:44vh 1fr;align-items:start;padding:64px 20px 70px;gap:6px}
+  .ojs .o-scene{order:-1;height:44vh;max-height:44vh}
+  .ojs .o-steps{min-height:260px}
+  .o-step p{font-size:16px}
+  .payload .lab{display:none}
+  .ojs .o-chips{grid-template-columns:repeat(8,1fr);left:20px;right:76px;bottom:28px}
+  .o-chips span{font-size:0;padding:4px 0;height:6px}
+  .o-cta span{display:none}
+}
+@media (max-width:620px){.labels{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .o-sat,.o-scrollcue:after{animation:none}
+  .payload .part,.payload .guides,.payload .lab,.payload .fx,.payload .ladder,.ojs .o-step{transition:none}
+  .ojs .o-stage[data-step="1"] .track{animation:none;stroke-dashoffset:0}
+  .ojs .o-stage[data-step="1"] .burst{animation:none;opacity:1}
+  .ojs .o-stage[data-step="7"] .flow{animation:none}
+}
+
+/* The moving scene: one canvas that stays on screen behind the top of the page while the scroll drives it */
+.o-film{position:relative}
+.o-3d{display:none}
+.o3d .o-3d{display:block;position:sticky;top:0;width:100%;height:100vh;z-index:0;pointer-events:none}
+.o3d .o-hero{margin-top:-100vh}
+.o3d .o-hero,.o3d .o-say,.o3d .o-stage{position:relative;z-index:1;background:transparent;border:0}
+.o3d .o-stars,.o3d .o-limb,.o3d .o-sat,.o3d .o-scene svg{display:none}
+.o3d .o-say{min-height:130vh;display:flex;align-items:center;padding:0}
+.o3d .o-say .wrap{width:100%}
+.o3d .o-big,.o3d .o-fact{max-width:560px!important}
+.o3d .o-fact{background:rgba(0,0,0,.55)}
+.o3d .o-pin{max-width:none;padding-left:max(28px,calc((100vw - 1180px)/2 + 28px))}
+.o3d .o-copy{max-width:420px}
+.o3d .o-step p{text-shadow:0 0 18px #000,0 0 6px #000}
+@media (max-width:900px){.o3d .o-copy{max-width:none;align-self:end;padding-bottom:26px}.o3d .o-pin{grid-template-rows:50vh 1fr}}
+.o3d .o-chips{left:max(28px,calc((100vw - 1180px)/2 + 28px))}
+@media (max-width:900px){.o3d .o-chips{left:20px}}

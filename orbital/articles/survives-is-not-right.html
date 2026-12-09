@@ -1,0 +1,22 @@
+<p class="byline">8 DECEMBER 2026 · YASHA KHANDELWAL</p>
+<p>There is a short passage in a 2026 radiation test report that is worth reading slowly. A small computer is sitting in a proton beam in Kraków. It is running an image classifier on an open-source accelerator, the kind of setup a satellite might use to sort pictures before sending them down. The test software shows it a block of one hundred images and writes down each answer.</p>
+<p>The first 61 answers are correct. Then, from the 62nd image to the 100th, every answer is "bird".</p>
+<p>None of the test images was a bird.</p>
+<h2>What the instruments said</h2>
+<p>The interesting part is what the rest of the system reported while this was happening. The authors, Memon and colleagues at the University of Luxembourg and the Institute of Nuclear Physics in Kraków, list it. The process was still running. Each answer arrived on schedule, 23 to 24 milliseconds after the last, exactly as before. The operating system's log was clean. The memory test passed. In their words, every availability indicator stayed nominal.</p>
+<p>If this computer had been in orbit, the operator's dashboard would have been green for all 39 of those answers.</p>
+<p>The same campaign recorded seven events of the other kind: the system hung or crashed and had to be restarted, sometimes by cutting power. Those are the events a radiation test is built to count, and the ones a watchdog timer is built to catch. They cost time. They do not hand anyone a wrong answer.</p>
+<h2>Two different questions</h2>
+<p>Most of what is written about computers in space is about survival. Will the part last the mission? Will it latch up? How often will it reset? These are the right first questions, and the test methods for them are decades old.</p>
+<p>The bird run is about a second question. The part survived. It did not latch up. It did not reset. It simply started giving wrong answers and carried on giving them. A test that only counted crashes and resets would have recorded nothing at all for that run.</p>
+<p>The authors are careful about what they can and cannot say. Two output events in one campaign is a small number, and they state that their data does not identify which part of the board the fault was in. That caution is right, and it is also the point. Nobody designed that test to study wrong answers. The team noticed because they were checking the output against the known labels.</p>
+<h2>Why this matters more for AI than for older payloads</h2>
+<p>A classic flight computer runs control code. If a bit goes wrong in a control loop, the result is often dramatic enough to trip a limit check. An AI model is different. It turns millions of numbers into one soft judgement, and a wrong bit somewhere in the middle usually produces another plausible-looking judgement. "Bird" is a perfectly valid output for an image classifier. There is nothing about the answer itself that says it is wrong.</p>
+<p>That is why the companies now putting data centre chips in orbit have a problem the older space industry did not have in the same form. Their product is the answer. A customer who buys computing in orbit is buying correct results, and "the satellite was up 99.9% of the time" does not tell them whether they got any.</p>
+<h2>What follows from it</h2>
+<p>Three things, none of them complicated.</p>
+<p>First, a radiation test of an AI accelerator should check the outputs against known answers the whole time the beam is on, and report wrong answers as their own line, split into the ones something noticed and the ones nothing did. NASA's heavy-ion report on the SAKURA-II accelerator compared output scores with known-good scores, and it too records models that began consistently predicting incorrect objects.</p>
+<p>Second, that line should be measured the same way on every chip, so that two parts can be compared.</p>
+<p>Third, the raw files should be public. A number like "one wrong answer in ten million" means little without knowing how wrong, on which workload, and how it was counted.</p>
+<p>This site exists to do those three things in the open. It has no beam rows and no orbit rows yet. The method, the labels and the published evidence are here now, and the rows will be added as they are measured.</p>
+<p><a href="https://arxiv.org/abs/2609.05249">The paper: Memon et al., arXiv 2609.05249</a> · <a href="https://ntrs.nasa.gov/citations/20250009692">NASA/TM-20250009692</a> · <a href="../research.html">All the published tests, side by side</a></p>

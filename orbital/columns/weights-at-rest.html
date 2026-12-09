@@ -1,0 +1,35 @@
+{{INTRO}}
+<section id="what">
+<div class="kicker">WHAT IT IS</div>
+<h2>Is the model on the drive still the model you stored?</h2>
+<p class="lede">Before a model runs, its weights sit on a storage drive, sometimes for months. This column is a small check that the weights loaded into memory are bit for bit the ones that were stored.</p>
+</section>
+
+<section id="why">
+<div class="kicker">WHY IT MATTERS</div>
+<h2>Drives in orbit fail, and now and then they return wrong bytes</h2>
+<p>A team flying a machine learning payload reports a proton test, carried out by The Aerospace Corporation, of four NVMe drive models, each attached to an NVIDIA Jetson Nano that wrote data, read it back and compared. Data corruption was rare, and a few corrupted bytes were seen. For the drive they went on to fly, they estimate roughly a 10% chance of permanent failure after two years in an orbit at about 500 km.</p>
+<p>A case study of commercial storage on the Jilin-1 KF satellite records ten drive failures in about a year in orbit and finds them concentrated where the satellite crosses the South Atlantic Anomaly, the region where the radiation belts dip closest to the Earth.</p>
+<p>NASA's electronic parts programme tests drives for single-event effects and accumulated dose and publishes the results. Testing drives as devices is their field and the drive makers'. What this column adds is narrow: a model with a handful of wrong bytes in its weights still loads and still runs, so the check belongs just before the model is used.</p>
+</section>
+
+<section id="measured">
+<div class="kicker">WHAT IS MEASURED</div>
+<h2>Damage the stored weights on purpose, then confirm it is caught</h2>
+<ol class="plainlist">
+<li>The suite's model probe already records a hash of the weights and reads them back from the chip bit for bit after each run.</li>
+<li>For this column, bytes in the stored weight file are changed on purpose before loading.</li>
+<li>The row records whether the readback detected the damage and located it before the model produced an answer.</li>
+</ol>
+<div class="grid2">
+<div class="panel"><h3>The label</h3><p>Injected. The damage is planted in the stored file by software.</p></div>
+<div class="panel"><h3>The limit</h3><p>This is a check on the weights a model is about to use. It says nothing about how often a given drive corrupts data in orbit; that needs the drive in a beam or in flight.</p></div>
+</div>
+<div class="callout"><b>Where this stands.</b> No row exists for this column yet. The cells in <a href="../table.html">the table</a> stay empty until a result file is published.</div>
+<h3>Sources</h3>
+<ul class="plain">
+<li><b>Lupu, Grauer, Leeds, Ranganathan, Lee, Kishore, Smith, Cortes, Hardy, Bycroft, Rowen and Chung, 2026.</b> Learning in Orbit: Onboard Training and Closed-Loop Attitude Control with a Thermal Segmentation Model on a Spacecraft. <a href="https://arxiv.org/abs/2610.19122">arxiv.org</a></li>
+<li><b>Zhao, Pan, Sun, Li, Xu, Zhao and Zhang, 2026.</b> Reliability Case Study of COTS Storage on the Jilin-1 KF Satellite: On-Board Operations, Failure Analysis, and Closed-Loop Management. Aerospace 13(2), 116. <a href="https://www.mdpi.com/2226-4310/13/2/116">mdpi.com</a></li>
+<li><b>Wilcox, Wood, Allen, Carts and Casey, 2024.</b> Solid State Drive Radiation Assurance With Active Testing. NASA Electronic Parts and Packaging programme. <a href="https://ntrs.nasa.gov/citations/20250000802">ntrs.nasa.gov</a></li>
+</ul>
+</section>

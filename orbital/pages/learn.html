@@ -1,0 +1,57 @@
+{{INTRO}}
+<section id="space">
+<div class="kicker">LEARN, PART 1 OF 4</div>
+<h2>What is different about space</h2>
+<p class="lede">On the ground, the atmosphere and the Earth's magnetic field stop most energetic particles before they reach a chip. In orbit a chip sits among them.</p>
+<div class="grid3">
+<div class="panel"><h3>Trapped protons</h3><p>The Earth's magnetic field holds belts of fast protons and electrons. A satellite in low orbit passes through the edge of them on every lap, most strongly over the South Atlantic.</p></div>
+<div class="panel"><h3>Cosmic rays</h3><p>Heavy, very fast particles arrive from outside the solar system. They are rare, and one of them can deposit a lot of charge in a small piece of silicon.</p></div>
+<div class="panel"><h3>Solar particles</h3><p>The Sun throws out bursts of protons during storms. For hours or days the dose rate is far above the usual level.</p></div>
+</div>
+<p>A modern AI chip stores each bit as a tiny amount of charge. When a particle passes through, it leaves a trail of charge behind. If the trail is in the wrong place at the wrong moment, a stored bit or a signal in flight changes value.</p>
+</section>
+
+<section id="effects">
+<div class="kicker">LEARN, PART 2 OF 4</div>
+<h2>Four things radiation does to a chip</h2>
+<p class="lede">Engineers sort radiation effects by what the system does next. The names below are the ones used in test reports.</p>
+<div class="verdict">
+<div class="v bad">total dose</div><div>Damage that builds up over months and years until a part drifts out of specification or stops working. Measured in rad or gray. This is the effect shielding and part selection are mainly aimed at.</div>
+<div class="v bad">latch-up</div><div>A particle switches on a parasitic path inside the chip that draws a large current. Unless power is cut quickly, the part can be destroyed. Written SEL, for single-event latch-up.</div>
+<div class="v warn">functional interrupt</div><div>A particle upsets a control circuit and the device hangs, resets or stops responding until it is restarted. Written SEFI. The system notices, because the work stops.</div>
+<div class="v warn">upset</div><div>A particle flips a bit in memory or in a calculation. Written SEU. If the bit sits in memory protected by error correction, it is usually repaired. If it sits in an unprotected place, the wrong value flows into the result.</div>
+</div>
+<p>The first three are about whether the computer keeps working. The fourth is about whether its work can be trusted, and it is the hard one to see: an upset that reaches the output without tripping any check is a silent error. On the ground the same thing is called silent data corruption, and <a href="https://chipintegrity.org/learn.html">chipintegrity.org explains it from the beginning</a>.</p>
+</section>
+
+<section id="correct">
+<div class="kicker">LEARN, PART 3 OF 4</div>
+<h2>Why a correct answer is a separate question from survival</h2>
+<p class="lede">A radiation test report usually ends with numbers for dose, latch-up and interrupts. Those numbers say how long the computer will run. They do not say how many of its answers are right.</p>
+<div class="grid2">
+<div class="panel"><h3>For an AI workload the difference matters</h3><p>An AI model does billions of multiplications to produce one answer. A wrong bit in the middle rarely crashes anything. It shifts a number, and the model returns a different classification, a different detection or a different word, in the same time and with the same status as a right one.</p></div>
+<div class="panel"><h3>Error correction covers memory, not arithmetic</h3><p>Error-correcting memory repairs flipped bits in stored data. It does not check the multipliers and adders that do the calculation, the wiring between them, or data in flight. A fault there has nothing watching it.</p></div>
+<div class="panel"><h3>Repeating the work does not always help</h3><p>Running the calculation twice and comparing catches a one-off flip. It does not catch a fault that persists, such as a flipped bit in a stored weight, because both runs come out wrong in the same way.</p></div>
+<div class="panel"><h3>The fix needs a number</h3><p>Checkpoints, duplicate computers and voting all cost power and mass, which are the two scarce things on a satellite. Choosing how much of each to fly needs a measured rate of wrong answers, and that rate has to come from somewhere the buyer can check.</p></div>
+</div>
+</section>
+
+<section id="glossary">
+<div class="kicker">LEARN, PART 4 OF 4</div>
+<h2>Words used on this site</h2>
+<dl class="gl">
+<dt>silent error, silent data corruption, SDC</dt><dd>A wrong result with no crash, no error flag and no log entry. The system does not know it happened.</dd>
+<dt>single-event effect, SEE</dt><dd>Anything one particle does to a chip. Upsets, functional interrupts and latch-up are all single-event effects.</dd>
+<dt>single-event upset, SEU</dt><dd>A bit flipped by one particle. It does no lasting damage; the next write to that bit clears it.</dd>
+<dt>single-event functional interrupt, SEFI</dt><dd>A particle strike that stops the device from doing its job until it is reset or power cycled.</dd>
+<dt>single-event latch-up, SEL</dt><dd>A particle strike that creates a high-current path inside the chip. It can destroy the part.</dd>
+<dt>total ionising dose, TID</dt><dd>The radiation energy a part has absorbed over its life, in rad or gray. Damage from it builds up slowly.</dd>
+<dt>cross section</dt><dd>How test reports state sensitivity: the number of events divided by the number of particles per square centimetre that passed through. A bigger cross section means more events for the same exposure.</dd>
+<dt>fluence</dt><dd>The number of particles that have passed through each square centimetre during a test.</dd>
+<dt>LET</dt><dd>Linear energy transfer: how much energy a particle leaves behind per unit of distance in the material. Heavy ions have a high LET, protons a low one.</dd>
+<dt>beam test</dt><dd>Running a device in front of a particle accelerator to produce in hours the particle count it would meet in years of flight.</dd>
+<dt>fault injection</dt><dd>Changing a value on purpose, in software or in a simulator, to see what the system does. It needs no facility, and it shows consequences, not natural rates.</dd>
+<dt>ECC</dt><dd>Error-correcting code. Extra bits stored with memory that let the hardware detect and usually repair a flipped bit.</dd>
+<dt>low Earth orbit, LEO</dt><dd>Orbits up to about 2,000 km above the ground, where most of the planned computing satellites fly.</dd>
+</dl>
+</section>

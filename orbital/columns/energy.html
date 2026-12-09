@@ -1,0 +1,31 @@
+{{INTRO}}
+<section id="what">
+<div class="kicker">WHAT IT IS</div>
+<h2>Energy per answer that was right</h2>
+<p class="lede">Power is the scarcest thing on a satellite, so computing in orbit is usually compared on work done per watt. This column counts only the work that was checked and found correct.</p>
+</section>
+
+<section id="why">
+<div class="kicker">WHY IT MATTERS</div>
+<h2>Performance figures do not count wrong answers</h2>
+<p>A figure such as inferences per joule treats every answer as useful. If a chip is run in a way that saves power and returns more wrong answers, or if protection against errors costs extra energy, an efficiency figure that ignores correctness points the wrong way.</p>
+<p>The two effects pull against each other. Checking answers costs energy. Not checking them means some of the energy was spent producing results nobody should use. Energy per verified-correct result puts both on one scale, so that a design with protection and a design without can be compared fairly.</p>
+</section>
+
+<section id="measured">
+<div class="kicker">WHAT IS MEASURED</div>
+<h2>Energy, divided by answers that passed the checks</h2>
+<ol class="plainlist">
+<li>On the ground: energy drawn while a probe runs, divided by the number of results the checks verified as correct. On owned boards the energy is read from a power meter on the supply; on rented GPUs from the chip's built-in power reading, and the row says which.</li>
+<li>In orbit: only from rows that operators submit, since the power figures are theirs.</li>
+</ol>
+<div class="grid2">
+<div class="panel"><h3>The label</h3><p>The label of the row it sits in. A ground figure is a ground figure and is never presented as an orbital one.</p></div>
+<div class="panel"><h3>The limit</h3><p>A chip's built-in power reading and a meter on the supply measure different things, so figures from the two are not mixed in one comparison. Until an orbit row exists, this column shows the method and ground figures only.</p></div>
+</div>
+<div class="callout"><b>Where this stands.</b> No row exists for this column yet. The cells in <a href="../table.html">the table</a> stay empty until a result file is published.</div>
+<h3>Sources</h3>
+<ul class="plain">
+<li>No outside source is cited for this column. It is a definition used by this project.</li>
+</ul>
+</section>

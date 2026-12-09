@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energy per correct result: joules for each right answer | Chip Integrity</title>
+<meta name="description" content="How much energy does a machine use for each answer that is right? This page explains the measure, the two labels an energy figure can carry, why every row states what its meter covered, and shows the rows measured so far.">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://chipintegrity.org/energy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Energy per correct result: joules for each right answer | Chip Integrity">
+<meta property="og:description" content="How much energy does a machine use for each answer that is right? This page explains the measure, the two labels an energy figure can carry, why every row states what its meter covered, and shows the rows measured so far.">
+<meta property="og:url" content="https://chipintegrity.org/energy.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Chip Integrity updates" href="feed.xml">
+<meta property="og:image" content="https://chipintegrity.org/og/energy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chipintegrity.org/og/energy.png">
+
+</head>
+<body data-page="energy">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>chip<b>integrity</b>.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="learn.html">Learn</a>
+<a href="method.html">Method</a>
+<a href="results.html">Results</a>
+<a href="chips/index.html">Chips</a>
+<a href="edge.html">Edge</a>
+<a href="orbital.html">Orbital</a>
+<a href="energy.html" aria-current="page">Energy</a>
+<a href="findings/index.html">Findings</a>
+<a href="run.html">Run it</a>
+<a href="submit.html">Submit</a>
+<a href="about.html">About</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="kicker">ENERGY</div><h1>Energy per correct result</h1><p class="lede">How much energy does a machine use for each answer that is right? This page explains the measure, the two labels an energy figure can carry, why every row states what its meter covered, and shows the rows measured so far.</p><div class="learnh">ON THIS PAGE YOU WILL LEARN</div><ol class="learn"><li>What energy per correct result is, in four steps</li><li>The two labels: measured, and estimated from published power</li><li>Why a row must say what its meter covered</li><li>The rows so far, and what they do and do not show</li></ol></div>
+<section id="measure" class="reveal">
+<div class="kicker">ENERGY, PART 1 OF 5</div>
+<h2>The measure, in four steps</h2>
+<p class="lede">Vendors quote power, or speed. This section reports something else: how much energy a machine used for each answer that was right.</p>
+<ol class="steps">
+<li><b>Pick a task with a known right answer.</b> The answer and how close a result must be to count are fixed in code, the same for every machine.</li>
+<li><b>Run it and meter the energy.</b> The clock runs from the start of the task until an answer has been produced and checked, retries included.</li>
+<li><b>Count only the runs that gave a correct answer.</b></li>
+<li><b>Divide.</b> The energy of all the runs, divided by the number of correct answers, is the energy per correct result, in joules.</li>
+</ol>
+<div class="grid2">
+<div class="panel"><h3>Why count only correct answers</h3><p>A machine that is cheap per run and often wrong can cost more per usable answer than one that is dearer per run and reliable. Energy per run hides that. Energy per correct result shows it.</p></div>
+<div class="panel"><h3>How it fits with the rest of this site</h3><p>The other sections ask whether a chip returned the right answer. This one asks what the right answers cost. It needs the same thing the others do: a check that says which answers were right.</p></div>
+</div>
+</section>
+
+<section id="labels" class="reveal">
+<div class="kicker">ENERGY, PART 2 OF 5</div>
+<h2>Two labels for where an energy figure comes from</h2>
+<p class="lede">An energy figure is only as good as the meter behind it. Every row says which kind it is.</p>
+<div class="verdict">
+<div class="v">Measured</div><div>Read from our own meter while the task ran, with the meter named and what it covers stated.</div>
+<div class="v warn">Estimated from published power</div><div>Worked out from a vendor's stated system power multiplied by the run time, with the source of the power figure named. This is the only route for machines reached over the cloud, such as quantum computers, where no meter of ours can be attached.</div>
+</div>
+<p>The two are never ranked together without the label showing. Both rows in the table today are measured.</p>
+</section>
+
+<section id="boundary" class="reveal">
+<div class="kicker">ENERGY, PART 3 OF 5</div>
+<h2>What the meter covered</h2>
+<p class="lede">Two meters on two machines rarely measure the same thing. One reads a chip, another a whole board, a third the plug in the wall. A row is only comparable with another row whose meter covered the same part of the machine.</p>
+<div class="fig">
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-size="12" role="img" aria-label="Four nested boundaries around a computer: the chip, the board, the whole machine and the facility, with the two meters used so far marked on the chip and the board">
+<rect x="20" y="20" width="860" height="190" fill="none" stroke="#2B3B5E"/><text x="34" y="42" fill="#93A0BA">facility: cooling, power distribution</text>
+<rect x="60" y="56" width="640" height="136" fill="none" stroke="#2B3B5E"/><text x="74" y="78" fill="#93A0BA">whole machine: power supply, host CPU, memory, storage, fans</text>
+<rect x="100" y="92" width="400" height="84" fill="none" stroke="#2B3B5E"/><text x="114" y="114" fill="#93A0BA">board: the card with its own memory and fans</text>
+<rect x="140" y="126" width="200" height="36" fill="none" stroke="#39B9EE"/><text x="154" y="149" fill="#E8ECF4">chip package</text>
+<line x1="340" y1="144" x2="560" y2="144" stroke="#39B9EE" stroke-dasharray="3 4"/><text x="568" y="148" fill="#39B9EE">macOS powermetrics reads here</text>
+<line x1="500" y1="110" x2="560" y2="110" stroke="#2BD7B3" stroke-dasharray="3 4"/><text x="568" y="114" fill="#2BD7B3">NVML reads the GPU board here</text>
+<text x="20" y="236" fill="#5E6B86">Each row states which of these four boundaries its meter covered, and what was left outside it.</text>
+</svg>
+<div class="cap">The further out the boundary, the larger the figure for the same work. A chip-only figure and a whole-machine figure for the same task are both honest, and they are not the same quantity.</div>
+</div>
+<div class="callout"><b>The rule for this table.</b> Every row states what its meter covered: chip only, board, whole machine or whole facility. Rows with different boundaries are shown side by side and are not ranked against each other.</div>
+</section>
+
+<section id="table" class="reveal">
+<div class="kicker">ENERGY, PART 4 OF 5</div>
+<h2>The table</h2>
+<p class="lede">Generated from the result file in the <a href="https://github.com/tech4biz-yasha/energy-per-result">energy-per-result repository</a>. A cell is filled only where the file supports it.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Machine</th><th>Type</th><th>Task</th><th>Correct runs</th><th>Energy per correct result</th><th>Meter and what it covered</th><th>Label</th><th>Source file</th></tr></thead>
+<tbody>
+<tr><td>Apple M1 MacBook Pro, Aer simulator on the CPU<span class="sub">2026-09-04</span></td><td>Simulator on a laptop</td><td><a href="energy-h2-vqe.html">Hydrogen molecule ground state</a></td><td>10 of 10</td><td>0.47 J<span class="sub">median run 0.354 J, range 0.301 to 0.989 J</span></td><td>macOS powermetrics<span class="sub">Covers the chip package (CPU, GPU and neural engine). Leaves out memory, storage, display and power supply losses.</span></td><td>Measured</td><td><a href="https://github.com/tech4biz-yasha/energy-per-result/blob/496ab30402580065b734db9d931a45ac35f19ca3/results/results.csv">results.csv at v0.2.0</a></td></tr>
+<tr><td>NVIDIA RTX 4090, Aer simulator on the GPU, rented pod<span class="sub">2026-09-04</span></td><td>Simulator on a GPU</td><td><a href="energy-h2-vqe.html">Hydrogen molecule ground state</a></td><td>10 of 10</td><td>15.8 J<span class="sub">median run 14.8 J, range 8.63 to 24.9 J</span></td><td>NVML<span class="sub">Covers the GPU board, including its memory and fans. Leaves out the host CPU that runs the optimiser, power supply losses and cooling.</span></td><td>Measured</td><td><a href="https://github.com/tech4biz-yasha/energy-per-result/blob/496ab30402580065b734db9d931a45ac35f19ca3/results/results.csv">results.csv at v0.2.0</a></td></tr>
+</tbody>
+</table></div>
+<p class="note">How to read the two rows. Both run the same task with the same code and the same test for a correct answer, and both are simulators of a quantum computer running on ordinary hardware. Their meters do not cover the same part of the machine: one reads a laptop's chip package, the other a graphics card as a whole, and each leaves out something different. The gap between the two figures is therefore not a like-for-like comparison of the two machines. Both figures are lower bounds on what the whole machine drew.</p>
+<p class="note">The source repository's own summary quotes the median run; this table gives the energy of the ten runs divided by the correct answers, and shows the median beside it.</p>
+</section>
+
+<section id="scope" class="reveal">
+<div class="kicker">ENERGY, PART 5 OF 5</div>
+<h2>What the section covers, and where each part stands</h2>
+<div class="grid2">
+<div class="panel"><h3>Ordinary AI chips</h3><p>Two rows so far, a laptop chip and a high-end graphics card, both running a simulator. The chips already in <a href="results.html">the integrity tables</a> do not have energy rows yet.</p></div>
+<div class="panel"><h3>Quantum computers</h3><p>The first task was chosen because the same problem can run on a real quantum processor. No row from quantum hardware exists yet. When one does, its energy will carry the estimated label, since a machine reached over the cloud cannot be metered from outside.</p></div>
+<div class="panel"><h3>Edge boards</h3><p>Boards such as those in the <a href="edge.html">edge and robot section</a> can be metered at their power input, which covers the whole board. No edge row exists yet.</p></div>
+<div class="panel"><h3>Orbital compute</h3><p>Energy in orbit can only come from operators who submit rows, since the power figures are theirs. Until one does, that cell stays empty. See <a href="orbital.html">AI chips in orbit</a>.</p></div>
+</div>
+<div class="callout"><b>What this section does not claim.</b> There is no quantum hardware row yet, and the two simulator rows are not quantum computers. There is one task so far, a small one. The two rows were metered at different boundaries and are not a comparison of the two machines. Rows labelled estimated will depend on figures the vendor publishes. Empty cells stay empty.</div>
+<h3>Run it, or add a row</h3>
+<p>The code, the method and every run are in <a href="https://github.com/tech4biz-yasha/energy-per-result">github.com/tech4biz-yasha/energy-per-result</a>, under the Apache 2.0 licence; the rows above are from release v0.2.0. A row from a machine the project has not seen is the most useful contribution: run the task, and open a pull request there that states the machine, the meter and what the meter can and cannot see. For the integrity suite itself, the route is <a href="submit.html">Submit a row</a>.</p>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">chip<b>integrity</b>.org</div><p>Open tests for silent data corruption (SDC) in GPUs and AI chips. MIT licensed. Every number on this site is read from a public result file.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="results.html">Results</a><a href="chips/index.html">Chips</a><a href="edge.html">Edge</a><a href="orbital.html">Orbital</a><a href="energy.html">Energy</a><a href="findings/index.html">Findings</a><a href="run.html">Run it</a><a href="submit.html">Submit</a><a href="about.html">About</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated from the result files on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

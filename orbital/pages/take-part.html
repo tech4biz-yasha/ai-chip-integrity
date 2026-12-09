@@ -1,0 +1,47 @@
+{{INTRO}}
+<section id="run">
+<div class="kicker">TAKE PART</div>
+<h2>Run the suite</h2>
+<p class="lede">The orbital work uses the same open suite as chipintegrity.org. It runs on an NVIDIA GPU, an Apple GPU or a CPU with one command.</p>
+<pre><span class="c"># install once, in its own virtual environment (Python 3.10 or newer)</span>
+python3 -m venv chip-env &amp;&amp; source chip-env/bin/activate
+pip install ai-chip-integrity
+
+<span class="c"># a one-minute smoke test: every probe and its self-test at small sizes</span>
+chip-integrity run --quick
+
+<span class="c"># the full run: every probe and its self-test, ten result files</span>
+chip-integrity run --name NAME</pre>
+<p class="note">Full instructions, including Docker and running from source, are on <a href="https://chipintegrity.org/run.html">chipintegrity.org</a>. The code is at <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">github.com/tech4biz-yasha/ai-chip-integrity</a>.</p>
+</section>
+
+<section id="submit">
+<div class="kicker">TAKE PART</div>
+<h2>Who can contribute a row</h2>
+<div class="grid3">
+<div class="panel"><h3>Operators with hardware in orbit</h3><p>Run the suite on the flight computer and send the result files. The row is labelled orbit, says which hardware and which period it covers, and is published with its files.</p></div>
+<div class="panel"><h3>Teams with beam time</h3><p>If you are taking an AI accelerator to a proton or heavy-ion facility, the suite runs unattended and writes its results to a file, so it can record wrong answers during the exposure alongside your own measurements. Write to the address below before the campaign.</p></div>
+<div class="panel"><h3>Chip makers</h3><p>Run it on your own part and submit the row. The method and code are open, so you can check every step, and corrections to the method are welcome as issues on GitHub.</p></div>
+</div>
+<p>Rows are sent the same way as on the main site: <a href="https://chipintegrity.org/submit.html">the submission page on chipintegrity.org</a> explains what to send and what is published.</p>
+</section>
+
+<section id="roadmap">
+<div class="kicker">ROADMAP</div>
+<h2>Where the orbital work sits on the roadmap</h2>
+<p class="lede">The suite's public roadmap is one ladder: measure silent errors, then prevent them in software, then put the prevention in silicon. The orbital work appears at three points on it.</p>
+<div class="road">
+<div class="r"><b>Stage 1. Fault injection inside the computation</b><span>Flip bits during the multiply to measure how often a flip becomes a wrong answer. The roadmap names this as the basis for a space radiation column.</span></div>
+<div class="r"><b>Stage 3. A public fault library</b><span>Each fault recorded with its class, bit position, precision, chip, condition (heat, clock margin, radiation beam or orbit), outcome and detection method.</span></div>
+<div class="r"><b>Stage 4. Orbital proof (2027 to 2028)</b><span>Measure in orbit on a rideshare payload and publish the row next to a proton-beam column.</span></div>
+</div>
+<p class="note">Dates on the roadmap are targets. The full text is on <a href="https://chipintegrity.org/run.html#roadmap">chipintegrity.org</a>.</p>
+</section>
+
+<section id="about">
+<div class="kicker">ABOUT</div>
+<h2>About and cite</h2>
+<p>Orbital AI Reliability is the orbital part of the AI Chip Integrity Suite, maintained by Yasha Khandelwal, Bengaluru. The code is MIT licensed. The project stays vendor neutral: the same tests run on every chip, and a row is published only with its result file.</p>
+<pre>{{CITE_BLOCK}}</pre>
+<p>Questions, rows and corrections: <a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a> or an issue on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</p>
+</section>

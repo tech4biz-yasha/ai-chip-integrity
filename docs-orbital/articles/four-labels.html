@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Injected, chamber, beam, orbit: four kinds of evidence, and why the label matters | Orbital AI Reliability</title>
+<meta name="description" content="Planting a fault in software, cycling a board on a bench, putting a chip in a beam and flying it answer different questions. Why every row on this site says which one it is.">
+<meta name="keywords" content="fault injection versus beam test, radiation fault models, evidence labels, orbital AI reliability, AI chips in orbit, orbital data center, space-based AI compute, silent data corruption, radiation effects on GPUs, single-event upset">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://orbitalaireliability.org/articles/four-labels.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Orbital AI Reliability">
+<meta property="og:title" content="Injected, chamber, beam, orbit: four kinds of evidence, and why the label matters | Orbital AI Reliability">
+<meta property="og:description" content="Planting a fault in software, cycling a board on a bench, putting a chip in a beam and flying it answer different questions. Why every row on this site says which one it is.">
+<meta property="og:url" content="https://orbitalaireliability.org/articles/four-labels.html">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/orbital.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Orbital AI Reliability articles" href="../feed.xml">
+<meta property="og:image" content="https://orbitalaireliability.org/og/articles-four-labels.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbitalaireliability.org/og/articles-four-labels.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Injected, chamber, beam, orbit: four kinds of evidence, and why the label matters", "description": "Planting a fault in software, cycling a board on a bench, putting a chip in a beam and flying it answer different questions. Why every row on this site says which one it is.", "datePublished": "2026-12-08", "author": {"@type": "Person", "name": "Yasha Khandelwal"}, "mainEntityOfPage": "https://orbitalaireliability.org/articles/four-labels.html", "image": "https://orbitalaireliability.org/og/articles-four-labels.png"}</script>
+</head>
+<body data-page="articles/index">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>orbital<b>ai</b>reliability.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="../learn.html">Learn</a>
+<a href="../method.html">Method</a>
+<a href="../columns.html">Columns</a>
+<a href="../table.html">Table</a>
+<a href="../research.html">Research</a>
+<a href="../landscape.html">Landscape</a>
+<a href="../articles/index.html" aria-current="page">Articles</a>
+<a href="../take-part.html">Take part</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="crumb"><a href="../index.html">home</a> / <a href="index.html">articles</a> / four-labels</div><div class="kicker">ARTICLE, 8 DECEMBER 2026</div><h1>Injected, chamber, beam, orbit: four kinds of evidence, and why the label matters</h1><p class="lede">Planting a fault in software, cycling a board on a bench, putting a chip in a beam and flying it answer different questions. Why every row on this site says which one it is.</p></div><section class="reveal"><article class="post"><p class="byline">8 DECEMBER 2026 · YASHA KHANDELWAL</p>
+<p>Every result on this site carries one of four words: injected, chamber, beam or orbit. This article explains why, and why mixing them up would make the whole table worthless.</p>
+<h2>Three ways to find out what a fault does</h2>
+<p>Suppose you want to know what happens to an AI model's answers when a particle flips a bit inside the chip. There are three ways to find out. The fourth label, chamber, covers a different cause, and it comes after them.</p>
+<p>The cheapest is to flip the bit yourself. You write software that changes a value in the middle of the calculation and you watch what comes out. This is fault injection. You can do it on any chip you can rent, a million times over, at no cost beyond the computing time.</p>
+<p>The second is to take the chip to a particle accelerator and put it in the beam. In a few hours it meets as many particles as it would in years of flight. This is a beam test. It needs a facility, a slot in the schedule, a board you are prepared to damage and a team on site.</p>
+<p>The third is to fly it. You put the chip in orbit, run the workload and count. This gives the real answer for that chip in that orbit in that year, and it is the slowest and most expensive of the three.</p>
+<h2>What each one can honestly claim</h2>
+<p>Injection, beam and orbit are not three grades of the same thing. Each answers a different question.</p>
+<p>Injection tells you about consequences. If a fault of this shape lands in this layer, the answer changes this often, and the checks catch it this often. It says nothing about how frequently such a fault occurs in space, because you chose when to plant it.</p>
+<p>A beam tells you about sensitivity. Per particle, this chip produces a wrong answer this often. To turn that into a rate for a mission you still need the particle environment of the orbit and the shielding around the chip.</p>
+<p>Orbit tells you what happened. It is the ground truth for one set of conditions, and it comes with small numbers and long waits.</p>
+<p>A table that put an injected result and a beam result in the same column, under a heading like "radiation tolerance", would be claiming something the injected result cannot support. So the label travels with every row.</p>
+<h2>The fourth label: chamber</h2>
+<p>Radiation is not the only thing that changes in orbit. A satellite in low orbit circles the Earth roughly every ninety minutes, and on most orbits it passes from sunlight into shadow and back each time. Its electronics warm and cool, and its power comes from panels at one moment and batteries the next. Those swings can be imitated on the ground, with a heat source or a thermal chamber and a programmable power supply, while the chip runs the same checks. A row measured that way is labelled chamber. It involves no planted faults and no particles, so it cannot be filed under any of the other three.</p>
+<h2>Is injection worth anything, then?</h2>
+<p>It is, provided the faults you plant look like real ones. For a long time the standard model was a single random bit flip. Measurements have since shown that real faults are often not like that.</p>
+<p>A study presented at DSN 2026 by Coelho and colleagues put machine learning accelerators in neutron, proton and heavy-ion beams and looked at the shape of the damage. The faults showed up as rectangular regions in a layer's output, not as isolated flipped bits. The team then built a software injector that plants faults of that measured shape, and report that its predicted failure rates came within 1.7 times the beam results on average.</p>
+<p>NVIDIA's gate-level study of a data centre GPU, published the same year, found something similar from the other direction. Half of all corrupted values were simply zero, and most bit-flip corruptions changed several bits at once.</p>
+<p>So injection can stand in for a beam within a stated margin when its fault shapes come from measurement. The rule this site follows is the natural consequence: an injected row names the published study its fault shapes were taken from, so a reader can judge how far to trust it.</p>
+<h2>Why not wait for beam and orbit data?</h2>
+<p>Because the kinds of evidence are best used together. Injection is cheap enough to cover every chip, every precision and every layer, and it tells you where to look. A beam run is expensive, so you spend it confirming the cases injection flagged. An orbit run is rarer still, and it checks whether the beam predicted the right thing.</p>
+<p>A project that had only orbit data would have a handful of numbers. A project that had only injected data would have a simulation. The aim here is to have all four in one table, each under its own label, with the files to back them. At the time of writing the table is empty, and this site says so on its front page.</p>
+<p><a href="../method.html">How a row is measured</a> · <a href="https://blogs.ubc.ca/dependablesystemslab/?p=6416">Coelho et al., DSN 2026</a> · <a href="https://arxiv.org/abs/2605.04213">Tung et al., arXiv 2605.04213</a></p>
+</article></section></div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">orbital<b>ai</b>reliability.org</div><p>Open tests for whether AI chips in orbit return the right answers. The orbital part of <a href="https://chipintegrity.org/">chipintegrity.org</a>. MIT licensed. Every row is labelled by how it was measured.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../learn.html">Learn</a><a href="../method.html">Method</a><a href="../columns.html">Columns</a><a href="../table.html">Table</a><a href="../research.html">Research</a><a href="../landscape.html">Landscape</a><a href="../articles/index.html">Articles</a><a href="../take-part.html">Take part</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/orbital.js"></script>
+</body>
+</html>

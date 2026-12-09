@@ -1,0 +1,74 @@
+{{INTRO}}
+<section id="measure">
+<div class="kicker">ENERGY, PART 1 OF 5</div>
+<h2>The measure, in four steps</h2>
+<p class="lede">Vendors quote power, or speed. This section reports something else: how much energy a machine used for each answer that was right.</p>
+<ol class="steps">
+<li><b>Pick a task with a known right answer.</b> The answer and how close a result must be to count are fixed in code, the same for every machine.</li>
+<li><b>Run it and meter the energy.</b> The clock runs from the start of the task until an answer has been produced and checked, retries included.</li>
+<li><b>Count only the runs that gave a correct answer.</b></li>
+<li><b>Divide.</b> The energy of all the runs, divided by the number of correct answers, is the energy per correct result, in joules.</li>
+</ol>
+<div class="grid2">
+<div class="panel"><h3>Why count only correct answers</h3><p>A machine that is cheap per run and often wrong can cost more per usable answer than one that is dearer per run and reliable. Energy per run hides that. Energy per correct result shows it.</p></div>
+<div class="panel"><h3>How it fits with the rest of this site</h3><p>The other sections ask whether a chip returned the right answer. This one asks what the right answers cost. It needs the same thing the others do: a check that says which answers were right.</p></div>
+</div>
+</section>
+
+<section id="labels">
+<div class="kicker">ENERGY, PART 2 OF 5</div>
+<h2>Two labels for where an energy figure comes from</h2>
+<p class="lede">An energy figure is only as good as the meter behind it. Every row says which kind it is.</p>
+<div class="verdict">
+<div class="v">Measured</div><div>Read from our own meter while the task ran, with the meter named and what it covers stated.</div>
+<div class="v warn">Estimated from published power</div><div>Worked out from a vendor's stated system power multiplied by the run time, with the source of the power figure named. This is the only route for machines reached over the cloud, such as quantum computers, where no meter of ours can be attached.</div>
+</div>
+<p>The two are never ranked together without the label showing. Both rows in the table today are measured.</p>
+</section>
+
+<section id="boundary">
+<div class="kicker">ENERGY, PART 3 OF 5</div>
+<h2>What the meter covered</h2>
+<p class="lede">Two meters on two machines rarely measure the same thing. One reads a chip, another a whole board, a third the plug in the wall. A row is only comparable with another row whose meter covered the same part of the machine.</p>
+<div class="fig">
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-size="12" role="img" aria-label="Four nested boundaries around a computer: the chip, the board, the whole machine and the facility, with the two meters used so far marked on the chip and the board">
+<rect x="20" y="20" width="860" height="190" fill="none" stroke="#2B3B5E"/><text x="34" y="42" fill="#93A0BA">facility: cooling, power distribution</text>
+<rect x="60" y="56" width="640" height="136" fill="none" stroke="#2B3B5E"/><text x="74" y="78" fill="#93A0BA">whole machine: power supply, host CPU, memory, storage, fans</text>
+<rect x="100" y="92" width="400" height="84" fill="none" stroke="#2B3B5E"/><text x="114" y="114" fill="#93A0BA">board: the card with its own memory and fans</text>
+<rect x="140" y="126" width="200" height="36" fill="none" stroke="#39B9EE"/><text x="154" y="149" fill="#E8ECF4">chip package</text>
+<line x1="340" y1="144" x2="560" y2="144" stroke="#39B9EE" stroke-dasharray="3 4"/><text x="568" y="148" fill="#39B9EE">macOS powermetrics reads here</text>
+<line x1="500" y1="110" x2="560" y2="110" stroke="#2BD7B3" stroke-dasharray="3 4"/><text x="568" y="114" fill="#2BD7B3">NVML reads the GPU board here</text>
+<text x="20" y="236" fill="#5E6B86">Each row states which of these four boundaries its meter covered, and what was left outside it.</text>
+</svg>
+<div class="cap">The further out the boundary, the larger the figure for the same work. A chip-only figure and a whole-machine figure for the same task are both honest, and they are not the same quantity.</div>
+</div>
+<div class="callout"><b>The rule for this table.</b> Every row states what its meter covered: chip only, board, whole machine or whole facility. Rows with different boundaries are shown side by side and are not ranked against each other.</div>
+</section>
+
+<section id="table">
+<div class="kicker">ENERGY, PART 4 OF 5</div>
+<h2>The table</h2>
+<p class="lede">Generated from the result file in the <a href="{{ENERGY_REPO}}">energy-per-result repository</a>. A cell is filled only where the file supports it.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Machine</th><th>Type</th><th>Task</th><th>Correct runs</th><th>Energy per correct result</th><th>Meter and what it covered</th><th>Label</th><th>Source file</th></tr></thead>
+<tbody>
+{{ENERGY_ROWS}}
+</tbody>
+</table></div>
+<p class="note">How to read the two rows. Both run the same task with the same code and the same test for a correct answer, and both are simulators of a quantum computer running on ordinary hardware. Their meters do not cover the same part of the machine: one reads a laptop's chip package, the other a graphics card as a whole, and each leaves out something different. The gap between the two figures is therefore not a like-for-like comparison of the two machines. Both figures are lower bounds on what the whole machine drew.</p>
+<p class="note">The source repository's own summary quotes the median run; this table gives the energy of the ten runs divided by the correct answers, and shows the median beside it.</p>
+</section>
+
+<section id="scope">
+<div class="kicker">ENERGY, PART 5 OF 5</div>
+<h2>What the section covers, and where each part stands</h2>
+<div class="grid2">
+<div class="panel"><h3>Ordinary AI chips</h3><p>Two rows so far, a laptop chip and a high-end graphics card, both running a simulator. The chips already in <a href="results.html">the integrity tables</a> do not have energy rows yet.</p></div>
+<div class="panel"><h3>Quantum computers</h3><p>The first task was chosen because the same problem can run on a real quantum processor. No row from quantum hardware exists yet. When one does, its energy will carry the estimated label, since a machine reached over the cloud cannot be metered from outside.</p></div>
+<div class="panel"><h3>Edge boards</h3><p>Boards such as those in the <a href="edge.html">edge and robot section</a> can be metered at their power input, which covers the whole board. No edge row exists yet.</p></div>
+<div class="panel"><h3>Orbital compute</h3><p>Energy in orbit can only come from operators who submit rows, since the power figures are theirs. Until one does, that cell stays empty. See <a href="orbital.html">AI chips in orbit</a>.</p></div>
+</div>
+<div class="callout"><b>What this section does not claim.</b> There is no quantum hardware row yet, and the two simulator rows are not quantum computers. There is one task so far, a small one. The two rows were metered at different boundaries and are not a comparison of the two machines. Rows labelled estimated will depend on figures the vendor publishes. Empty cells stay empty.</div>
+<h3>Run it, or add a row</h3>
+<p>The code, the method and every run are in <a href="{{ENERGY_REPO}}">github.com/tech4biz-yasha/energy-per-result</a>, under the Apache 2.0 licence; the rows above are from release {{ENERGY_TAG}}. A row from a machine the project has not seen is the most useful contribution: run the task, and open a pull request there that states the machine, the meter and what the meter can and cannot see. For the integrity suite itself, the route is <a href="submit.html">Submit a row</a>.</p>
+</section>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI compute in orbit: hardware milestones and standards | Orbital AI Reliability</title>
+<meta name="description" content="AI chips are being launched, and the rules for qualifying what they compute are still being discussed. This page lists the public milestones we have checked against a source, what is being said about standards, and where an open correctness check fits.">
+<meta name="keywords" content="Starcloud H100, Google Project Suncatcher, NVIDIA Kyber Galaxy, orbital data center standards, orbital compute certification, orbital AI reliability, AI chips in orbit, orbital data center, space-based AI compute, silent data corruption, radiation effects on GPUs, single-event upset">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://orbitalaireliability.org/landscape.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital AI Reliability">
+<meta property="og:title" content="AI compute in orbit: hardware milestones and standards | Orbital AI Reliability">
+<meta property="og:description" content="AI chips are being launched, and the rules for qualifying what they compute are still being discussed. This page lists the public milestones we have checked against a source, what is being said about standards, and where an open correctness check fits.">
+<meta property="og:url" content="https://orbitalaireliability.org/landscape.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/orbital.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Orbital AI Reliability articles" href="feed.xml">
+<meta property="og:image" content="https://orbitalaireliability.org/og/landscape.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbitalaireliability.org/og/landscape.png">
+
+</head>
+<body data-page="landscape">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>orbital<b>ai</b>reliability.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="learn.html">Learn</a>
+<a href="method.html">Method</a>
+<a href="columns.html">Columns</a>
+<a href="table.html">Table</a>
+<a href="research.html">Research</a>
+<a href="landscape.html" aria-current="page">Landscape</a>
+<a href="articles/index.html">Articles</a>
+<a href="take-part.html">Take part</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="kicker">LANDSCAPE</div><h1>AI computing in orbit: who, what and which rules</h1><p class="lede">AI chips are being launched, and the rules for qualifying what they compute are still being discussed. This page lists the public milestones we have checked against a source, what is being said about standards, and where an open correctness check fits.</p><div class="learnh">ON THIS PAGE YOU WILL LEARN</div><ol class="learn"><li>Which AI chips have flown or been announced for orbit</li><li>What is being said about standards</li><li>What an open, cross-vendor check adds</li></ol></div>
+<section id="hardware" class="reveal">
+<div class="kicker">LANDSCAPE, PART 1 OF 3</div>
+<h2>AI chips that have gone up, or are about to</h2>
+<p class="lede">Putting AI chips in orbit is moving from papers to hardware. These are the public milestones we have checked against a source.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>When</th><th>Who</th><th>What</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>September 2025</td><td>NASA</td><td>Published a heavy-ion test report on the EdgeCortix SAKURA-II edge AI accelerator</td><td><a href="https://ntrs.nasa.gov/citations/20250009692">NASA/TM-20250009692</a></td></tr>
+<tr><td>November 2025</td><td>Starcloud</td><td>Starcloud-1 launched on a SpaceX Falcon 9 rideshare carrying an NVIDIA H100, a data centre GPU, to process radar imagery and run a language model in orbit</td><td><a href="https://spectrum.ieee.org/nvidia-h100-space">IEEE Spectrum</a></td></tr>
+<tr><td>November 2025</td><td>Google</td><td>Published a system design for AI computing in space, with a proton test of its Trillium TPU</td><td><a href="https://arxiv.org/abs/2511.19468">arXiv 2511.19468</a></td></tr>
+<tr><td>December 2026</td><td>NVIDIA, with SpaceX</td><td>Announced Kyber Galaxy, which brings its Vera Rubin NVL72 rack system to orbit in a compact, space-qualified design at about a third of the mass and volume of the ground system, with radiation-tolerant components and a hardware watchdog for single-event upsets</td><td><a href="https://www.servethehome.com/nvidia-kyber-galaxy-is-bringing-vera-rubin-nvl72-to-space/">ServeTheHome</a></td></tr>
+</tbody>
+</table></div>
+<p class="note">This table lists only what we have read in the linked source. It is not a complete list of companies working on computing in orbit.</p>
+</section>
+
+<section id="governance" class="reveal">
+<div class="kicker">LANDSCAPE, PART 2 OF 3</div>
+<h2>What is being said about standards</h2>
+<p class="lede">The hardware is ahead of the rules. Three 2026 pieces, from a policy institute and two trade publications, describe the gap from different sides.</p>
+<div class="grid3">
+<div class="panel"><h3>A policy paper</h3><p>The Information Technology and Innovation Foundation published policy considerations for orbital data centres in September 2026. Its recommendations cover licensing, spectrum, launch capacity, debris and cybersecurity, and it notes that radiation raises fault risk and the importance of fault tolerance. <a href="https://itif.org/publications/2026/09/28/policy-considerations-for-orbital-data-centers/">itif.org</a></p></div>
+<div class="panel"><h3>A commentary on it</h3><p>New Space Economy, writing about that paper the same day, added a point of its own: "A system that returns an incorrect result without detecting the problem presents a different risk," and so "qualification should include the output of the service, not just survival of its components." <a href="https://newspaceeconomy.ca/2026/09/28/what-policies-do-orbital-data-centers-need-before-they-can-scale/">newspaceeconomy.ca</a></p></div>
+<div class="panel"><h3>An opinion piece</h3><p>An April 2026 opinion article in SpaceNews, "The governance gap: why orbital data centers need certification before they scale", argues that orbital computing lacks shared standards and proposes a neutral body to look after them. <a href="https://www.pulse.bot/spacetech/news/the-governance-gap-why-orbital-data-centers-need-certification-before-they-scale-b5ada78d-34e2-4428-89c9-2aa3aceb2860/">Summary</a></p></div>
+</div>
+</section>
+
+<section id="fit" class="reveal">
+<div class="kicker">LANDSCAPE, PART 3 OF 3</div>
+<h2>Where an open correctness check fits</h2>
+<p class="lede">Chip makers and operators test their own hardware, and they will publish their own figures. An open check does a different job.</p>
+<div class="grid2">
+<div class="panel"><h3>One measure across vendors</h3><p>A vendor's report covers that vendor's chip. An operator choosing between chips, or a customer buying computing from an operator, needs the same measurement made the same way on each.</p></div>
+<div class="panel"><h3>Files anyone can check</h3><p>A figure in a press release cannot be examined. A result file in an open format, produced by open code, can be read, rerun and challenged by anyone, including the vendor.</p></div>
+<div class="panel"><h3>It works with vendor testing</h3><p>The suite is open source and runs on the vendor's own hardware. A chip maker or operator can run it and submit the row, and their beam and flight data are what make a row worth having.</p></div>
+<div class="panel"><h3>It is not a certification</h3><p>This project publishes measurements and the method behind them. It does not certify a satellite, a chip or a service, and it does not replace radiation qualification.</p></div>
+</div>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">orbital<b>ai</b>reliability.org</div><p>Open tests for whether AI chips in orbit return the right answers. The orbital part of <a href="https://chipintegrity.org/">chipintegrity.org</a>. MIT licensed. Every row is labelled by how it was measured.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="columns.html">Columns</a><a href="table.html">Table</a><a href="research.html">Research</a><a href="landscape.html">Landscape</a><a href="articles/index.html">Articles</a><a href="take-part.html">Take part</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/orbital.js"></script>
+</body>
+</html>

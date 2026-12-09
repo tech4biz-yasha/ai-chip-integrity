@@ -17,10 +17,13 @@ import shutil
 from collections import defaultdict
 from datetime import datetime, timezone
 
+import energy_site
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(ROOT, "results")
 OUT = os.path.join(ROOT, "docs", "index.html")
 REPO = "https://github.com/tech4biz-yasha/ai-chip-integrity"
+ORBITAL_SITE = os.environ.get("ORBITAL_SITE", "https://orbitalaireliability.org").rstrip("/")   # the orbital part's own address
 
 
 def load(path):
@@ -935,6 +938,7 @@ def feed(built):
 
 SITE_DIR = os.path.join(ROOT, "site")
 NAV = [("learn", "Learn"), ("method", "Method"), ("results", "Results"), ("chips/index", "Chips"), ("edge", "Edge"),
+       ("orbital", "Orbital"), ("energy", "Energy"),
        ("findings/index", "Findings"), ("run", "Run it"), ("submit", "Submit"), ("about", "About")]
 FINDINGS = [  # newest first: slug, date, title, one-line summary
     ("cumsum-half-precision", "2026-11-26", "Half-precision running sums differ between GPU and CPU in PyTorch",
@@ -995,6 +999,30 @@ PAGES = {
                                 "answers with nobody attacking them, and what has not been measured yet.",
                           learn=["The difference between a bit flipped on purpose and a chip that gets it wrong by itself",
                                  "What each paper measured, with its numbers", "Which questions are still open"]),
+    "orbital": dict(kicker="ORBITAL", h1="AI chips in orbit",
+                    title="Silent errors in AI chips in orbit | Chip Integrity",
+                    intro="AI chips are going into orbit, and radiation testing asks whether they survive. This page "
+                          "explains the second question the suite asks, whether the answers stay correct, the four labels "
+                          "an orbital row can carry, and where the orbital work has its own site.",
+                    learn=["Why survival and correct answers are separate questions",
+                           "The four labels: injected, chamber, beam and orbit",
+                           "Where to find everything about AI chips in space"]),
+    "energy": dict(kicker="ENERGY", h1="Energy per correct result",
+                   title="Energy per correct result: joules for each right answer | Chip Integrity",
+                   intro="How much energy does a machine use for each answer that is right? This page explains the "
+                         "measure, the two labels an energy figure can carry, why every row states what its meter "
+                         "covered, and shows the rows measured so far.",
+                   learn=["What energy per correct result is, in four steps",
+                          "The two labels: measured, and estimated from published power",
+                          "Why a row must say what its meter covered",
+                          "The rows so far, and what they do and do not show"]),
+    "energy-h2-vqe": dict(kicker="ENERGY, TASK 1", h1="Task 1: the hydrogen molecule's ground state",
+                          title="Energy task 1: hydrogen molecule ground state by VQE | Chip Integrity",
+                          intro="The first task behind the Energy table: what the machine is asked to compute, what counts "
+                                "as a correct answer, every run behind the two rows, and what to keep in mind when reading "
+                                "them.",
+                          learn=["The task and what correct means for it", "Every run behind the two rows",
+                                 "The limits of these numbers"]),
     "run": dict(kicker="TAKE PART", h1="Test your own chip", title="Run it on your chip | Chip Integrity",
                 intro="The same tests run on an NVIDIA GPU, an Apple GPU or a CPU with one command. This page shows how to "
                       "install and run them, and what is planned next.",
@@ -1203,6 +1231,7 @@ def main():
     assert len({chip_slug(d) for d in devices}) == len(devices), "two chips share a page address"
     cards = "".join(chip_card(d, chip_map[d], f"chips/{chip_slug(d)}.html") for d in devices)
     fills = {
+        "ORBITAL": ORBITAL_SITE, "ORBITAL_NAME": ORBITAL_SITE.split("//", 1)[-1], **energy_site.fills(),
         "CHIPS": str(len(chips)), "CHIP_NAMES": ", ".join(devices), "RUNS": f"{total_runs:,}", "WORDS": f"{total_words / 1e9:.1f} billion",
         "WORDS_NUM": f"{total_words / 1e9:.1f}", "FAULTS": str(faults), "OUTSIDE": str(outside),
         "CAUGHT": f"{total_caught} of {total_injected}",

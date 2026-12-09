@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energy per verified-correct AI result | Orbital AI Reliability</title>
+<meta name="description" content="Energy used per answer that was checked and found correct, on the ground and, from operators, in orbit.">
+<meta name="keywords" content="energy per inference, performance per watt in orbit, verified compute energy, orbital AI reliability, AI chips in orbit, orbital data center, space-based AI compute, silent data corruption, radiation effects on GPUs, single-event upset">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://orbitalaireliability.org/columns/energy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital AI Reliability">
+<meta property="og:title" content="Energy per verified-correct AI result | Orbital AI Reliability">
+<meta property="og:description" content="Energy used per answer that was checked and found correct, on the ground and, from operators, in orbit.">
+<meta property="og:url" content="https://orbitalaireliability.org/columns/energy.html">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/orbital.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Orbital AI Reliability articles" href="../feed.xml">
+<meta property="og:image" content="https://orbitalaireliability.org/og/columns-energy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbitalaireliability.org/og/columns-energy.png">
+
+</head>
+<body data-page="columns">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>orbital<b>ai</b>reliability.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="../learn.html">Learn</a>
+<a href="../method.html">Method</a>
+<a href="../columns.html" aria-current="page">Columns</a>
+<a href="../table.html">Table</a>
+<a href="../research.html">Research</a>
+<a href="../landscape.html">Landscape</a>
+<a href="../articles/index.html">Articles</a>
+<a href="../take-part.html">Take part</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="crumb"><a href="../index.html">home</a> / <a href="../columns.html">columns</a> / energy</div><div class="kicker">COLUMN: ENERGY</div><h1>Energy per correct result</h1><p class="lede">Energy used per answer that was checked and found correct, on the ground and, from operators, in orbit.</p></div>
+<section id="what" class="reveal">
+<div class="kicker">WHAT IT IS</div>
+<h2>Energy per answer that was right</h2>
+<p class="lede">Power is the scarcest thing on a satellite, so computing in orbit is usually compared on work done per watt. This column counts only the work that was checked and found correct.</p>
+</section>
+
+<section id="why" class="reveal">
+<div class="kicker">WHY IT MATTERS</div>
+<h2>Performance figures do not count wrong answers</h2>
+<p>A figure such as inferences per joule treats every answer as useful. If a chip is run in a way that saves power and returns more wrong answers, or if protection against errors costs extra energy, an efficiency figure that ignores correctness points the wrong way.</p>
+<p>The two effects pull against each other. Checking answers costs energy. Not checking them means some of the energy was spent producing results nobody should use. Energy per verified-correct result puts both on one scale, so that a design with protection and a design without can be compared fairly.</p>
+</section>
+
+<section id="measured" class="reveal">
+<div class="kicker">WHAT IS MEASURED</div>
+<h2>Energy, divided by answers that passed the checks</h2>
+<ol class="plainlist">
+<li>On the ground: energy drawn while a probe runs, divided by the number of results the checks verified as correct. On owned boards the energy is read from a power meter on the supply; on rented GPUs from the chip's built-in power reading, and the row says which.</li>
+<li>In orbit: only from rows that operators submit, since the power figures are theirs.</li>
+</ol>
+<div class="grid2">
+<div class="panel"><h3>The label</h3><p>The label of the row it sits in. A ground figure is a ground figure and is never presented as an orbital one.</p></div>
+<div class="panel"><h3>The limit</h3><p>A chip's built-in power reading and a meter on the supply measure different things, so figures from the two are not mixed in one comparison. Until an orbit row exists, this column shows the method and ground figures only.</p></div>
+</div>
+<div class="callout"><b>Where this stands.</b> No row exists for this column yet. The cells in <a href="../table.html">the table</a> stay empty until a result file is published.</div>
+<h3>Sources</h3>
+<ul class="plain">
+<li>No outside source is cited for this column. It is a definition used by this project.</li>
+</ul>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">orbital<b>ai</b>reliability.org</div><p>Open tests for whether AI chips in orbit return the right answers. The orbital part of <a href="https://chipintegrity.org/">chipintegrity.org</a>. MIT licensed. Every row is labelled by how it was measured.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../learn.html">Learn</a><a href="../method.html">Method</a><a href="../columns.html">Columns</a><a href="../table.html">Table</a><a href="../research.html">Research</a><a href="../landscape.html">Landscape</a><a href="../articles/index.html">Articles</a><a href="../take-part.html">Take part</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/orbital.js"></script>
+</body>
+</html>

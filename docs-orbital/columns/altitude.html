@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI chips at flight altitude: neutrons and wrong answers | Orbital AI Reliability</title>
+<meta name="description" content="The step between ground and orbit, for AI chips on aircraft, drones and high-altitude platforms.">
+<meta name="keywords" content="atmospheric neutrons, avionics single-event effects, drone AI reliability, high-altitude platform, orbital AI reliability, AI chips in orbit, orbital data center, space-based AI compute, silent data corruption, radiation effects on GPUs, single-event upset">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://orbitalaireliability.org/columns/altitude.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital AI Reliability">
+<meta property="og:title" content="AI chips at flight altitude: neutrons and wrong answers | Orbital AI Reliability">
+<meta property="og:description" content="The step between ground and orbit, for AI chips on aircraft, drones and high-altitude platforms.">
+<meta property="og:url" content="https://orbitalaireliability.org/columns/altitude.html">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/orbital.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Orbital AI Reliability articles" href="../feed.xml">
+<meta property="og:image" content="https://orbitalaireliability.org/og/columns-altitude.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbitalaireliability.org/og/columns-altitude.png">
+
+</head>
+<body data-page="columns">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>orbital<b>ai</b>reliability.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="../learn.html">Learn</a>
+<a href="../method.html">Method</a>
+<a href="../columns.html" aria-current="page">Columns</a>
+<a href="../table.html">Table</a>
+<a href="../research.html">Research</a>
+<a href="../landscape.html">Landscape</a>
+<a href="../articles/index.html">Articles</a>
+<a href="../take-part.html">Take part</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="crumb"><a href="../index.html">home</a> / <a href="../columns.html">columns</a> / altitude</div><div class="kicker">COLUMN: ALTITUDE</div><h1>Altitude: drones and aircraft</h1><p class="lede">The step between ground and orbit, for AI chips on aircraft, drones and high-altitude platforms.</p></div>
+<section id="what" class="reveal">
+<div class="kicker">WHAT IT IS</div>
+<h2>The step between ground and orbit</h2>
+<p class="lede">Radiation does not begin at the edge of space. Cosmic rays striking the upper atmosphere produce neutrons, and their numbers rise steeply with height. This column covers AI chips that work in between: on aircraft, drones and high-altitude platforms.</p>
+</section>
+
+<section id="why" class="reveal">
+<div class="kicker">WHY IT MATTERS</div>
+<h2>The same chip, five hundred times the exposure</h2>
+<p>Agiakatsikas and colleagues tested an AMD UltraScale+ XCZU9EG device under an atmospheric-like neutron beam at the ChipIR facility in the UK, and used the measurements to model a system in service. For one device at sea level in New York City they estimate an upset in its programmable-logic memory about every 904 months, which is 75 years. At 40,000 feet the same estimate is 1.81 months, a factor of 500.</p>
+<p>A chip that would see one such upset in a human lifetime on the ground sees several a year at cruising altitude. As more AI is flown on drones and aircraft, the question this site asks about orbit applies there too, and we have not found a cross-vendor table of wrong answers for AI chips at altitude.</p>
+</section>
+
+<section id="measured" class="reveal">
+<div class="kicker">WHAT IS MEASURED</div>
+<h2>Planted faults, at a published rate for a stated altitude</h2>
+<ol class="plainlist">
+<li>The same injection method as the orbital rows, with the rate of planted upsets taken from a published neutron measurement for a stated altitude and latitude.</li>
+<li>The row reports wrong answers, caught and missed, and names the source of the rate.</li>
+</ol>
+<div class="grid2">
+<div class="panel"><h3>The label</h3><p>Injected at a published altitude rate, with the source of the rate named. A measured row would need a neutron beam and would be labelled beam.</p></div>
+<div class="panel"><h3>The limit</h3><p>A rate taken from one device family and one facility is an estimate for other chips. The row states which measurement it used and does not claim to be a flight result.</p></div>
+</div>
+<div class="callout"><b>Where this stands.</b> No row exists for this column yet. The cells in <a href="../table.html">the table</a> stay empty until a result file is published.</div>
+<h3>Sources</h3>
+<ul class="plain">
+<li><b>Agiakatsikas, Foutris, Sari, Vlagkoulis, Souvatzoglou, Psarakis, Ye, Goodacre, Lujan, Kastriotou, Cazzaniga and Frost, 2023.</b> Single Event Effects Assessment of UltraScale+ MPSoC Systems under Atmospheric Radiation. <a href="https://arxiv.org/abs/2303.08098">arxiv.org</a></li>
+</ul>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">orbital<b>ai</b>reliability.org</div><p>Open tests for whether AI chips in orbit return the right answers. The orbital part of <a href="https://chipintegrity.org/">chipintegrity.org</a>. MIT licensed. Every row is labelled by how it was measured.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../learn.html">Learn</a><a href="../method.html">Method</a><a href="../columns.html">Columns</a><a href="../table.html">Table</a><a href="../research.html">Research</a><a href="../landscape.html">Landscape</a><a href="../articles/index.html">Articles</a><a href="../take-part.html">Take part</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/orbital.js"></script>
+</body>
+</html>

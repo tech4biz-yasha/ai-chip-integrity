@@ -1,0 +1,33 @@
+{{INTRO}}
+<section id="what">
+<div class="kicker">WHAT IT IS</div>
+<h2>Two conditions every orbit brings</h2>
+<p class="lede">A satellite in low orbit circles the Earth roughly every ninety minutes. On most orbits it passes from sunlight into the Earth's shadow and back on each lap, so its electronics warm and cool, and its power comes from solar panels at one moment and batteries the next. This column adds those two swings as test conditions.</p>
+</section>
+
+<section id="why">
+<div class="kicker">WHY IT MATTERS</div>
+<h2>Temperature and energy shape computing in orbit</h2>
+<p>A measurement study of commercial computers on satellites, by Xing and colleagues, describes itself as the first to measure thermal control, power management and performance for such devices in orbit. It reports that the satellite platform and the computers affect each other strongly through temperature and energy, and names those two as the main constraints on computing in space.</p>
+<p>Published work on these swings is mostly about slowdown, scheduling and thermal design. We have not found published measurements of whether they cause wrong answers on an AI chip. That is a statement about what we found, and such work may exist.</p>
+</section>
+
+<section id="measured">
+<div class="kicker">WHAT IS MEASURED</div>
+<h2>The same checks, while heat and supply are swung</h2>
+<ol class="plainlist">
+<li>The hours-under-load probe, which checks every result bit for bit, is repeated across hot and cold cycles with the temperature logged for each window.</li>
+<li>The same probes run while the supply voltage dips inside the board's rated range, with the shape of the dip recorded in the file.</li>
+<li>The row reports wrong answers, caught and missed, for each condition.</li>
+</ol>
+<p class="note">Supply dips can only be applied to a board on a bench with its own power supply. They are not possible on a rented cloud GPU, so this column will carry rows for owned boards only.</p>
+<div class="grid2">
+<div class="panel"><h3>The label</h3><p>Chamber: measured on the ground under controlled heat or power conditions, with no faults planted.</p></div>
+<div class="panel"><h3>The limit</h3><p>Cycling a board on a bench is an approximation of orbit. It reproduces the swing in temperature and supply, and leaves out vacuum, radiation and the exact profile of a given satellite.</p></div>
+</div>
+<div class="callout"><b>Where this stands.</b> No row exists for this column yet. The cells in <a href="../table.html">the table</a> stay empty until a result file is published.</div>
+<h3>Sources</h3>
+<ul class="plain">
+<li><b>Xing, Xu, Zhou, Li, Zhang, Qian and Wang, 2024.</b> Deciphering the Enigma of Satellite Computing with COTS Devices: Measurement and Analysis. <a href="https://arxiv.org/abs/2401.03435">arxiv.org</a></li>
+</ul>
+</section>

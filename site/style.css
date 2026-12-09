@@ -252,3 +252,6 @@ a.term:hover::after,a.term:focus-visible::after{content:attr(data-def);position:
 .flowwrap{max-width:100%}
 .crumb{overflow-wrap:anywhere}
 @media (max-width:1040px){.chiplayout{grid-template-columns:minmax(0,1fr)}}
+/* The menu has grown; fold it behind the Menu button before it runs out of room */
+@media (max-width:1100px){.menu{display:inline-block}.topin{justify-content:space-between}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 20px}#nav.open{display:flex}.gh{display:none}}
+.grid2+.callout,.grid3+.callout{margin-top:22px}

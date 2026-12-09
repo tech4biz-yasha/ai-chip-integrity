@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How orbital AI correctness is measured | Orbital AI Reliability</title>
+<meta name="description" content="Every row answers one question about one chip under one condition: how many of its answers were wrong, and how many of the wrong ones did anything notice. This page explains the checks, the four labels and what each label can and cannot show.">
+<meta name="keywords" content="fault injection, proton beam test, radiation test method, output qualification, AI accelerator radiation testing, orbital AI reliability, AI chips in orbit, orbital data center, space-based AI compute, silent data corruption, radiation effects on GPUs, single-event upset">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://orbitalaireliability.org/method.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital AI Reliability">
+<meta property="og:title" content="How orbital AI correctness is measured | Orbital AI Reliability">
+<meta property="og:description" content="Every row answers one question about one chip under one condition: how many of its answers were wrong, and how many of the wrong ones did anything notice. This page explains the checks, the four labels and what each label can and cannot show.">
+<meta property="og:url" content="https://orbitalaireliability.org/method.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/orbital.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Orbital AI Reliability articles" href="feed.xml">
+<meta property="og:image" content="https://orbitalaireliability.org/og/method.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbitalaireliability.org/og/method.png">
+
+</head>
+<body data-page="method">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>orbital<b>ai</b>reliability.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="learn.html">Learn</a>
+<a href="method.html" aria-current="page">Method</a>
+<a href="columns.html">Columns</a>
+<a href="table.html">Table</a>
+<a href="research.html">Research</a>
+<a href="landscape.html">Landscape</a>
+<a href="articles/index.html">Articles</a>
+<a href="take-part.html">Take part</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="kicker">METHOD</div><h1>How a row is measured</h1><p class="lede">Every row answers one question about one chip under one condition: how many of its answers were wrong, and how many of the wrong ones did anything notice. This page explains the checks, the four labels and what each label can and cannot show.</p><div class="learnh">ON THIS PAGE YOU WILL LEARN</div><ol class="learn"><li>The question each row answers</li><li>The four labels: injected, chamber, beam and orbit</li><li>How an injected row is built from published fault measurements</li><li>What chamber, beam and orbit rows add</li></ol></div>
+<section id="question" class="reveal">
+<div class="kicker">METHOD, PART 1 OF 4</div>
+<h2>The question each row answers</h2>
+<p class="lede">A row on this site answers one question about one chip under one condition: out of the answers the chip returned, how many were wrong, and how many of the wrong ones did anything on board notice?</p>
+<p>That is a statement about the output of the computer. It sits beside the usual radiation figures for dose, latch-up and interrupts, which are about whether the computer keeps running. A buyer of computing in orbit needs both.</p>
+<div class="grid3">
+<div class="panel"><h3>Same checks as on the ground</h3><p>The probes are the ones behind every row on <a href="https://chipintegrity.org/method.html">chipintegrity.org</a>: real AI arithmetic, each result compared with a reference inside a proven rounding bound, and every run repeated bit for bit.</p></div>
+<div class="panel"><h3>Same file format</h3><p>Results are written in the Open Compute Project's Test and Validation format, one JSON object per line, so any tool that reads the ground rows reads these.</p></div>
+<div class="panel"><h3>Same rule</h3><p>A row is published only with its result file, and the table is generated from the files. A row cannot say more than its file does.</p></div>
+</div>
+</section>
+
+<section id="labels" class="reveal">
+<div class="kicker">METHOD, PART 2 OF 4</div>
+<h2>Four labels, and what each one can show</h2>
+<p class="lede">Every row carries exactly one of these labels. They are kept apart because each one supports a different kind of statement.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Label</th><th>Where the faults come from</th><th>What the row can show</th><th>What it cannot show</th></tr></thead>
+<tbody>
+<tr><td>Injected</td><td>Planted by software while a real chip on the ground runs a real model, shaped like the faults measured in a named, published study</td><td>How a fault of that shape turns into a wrong answer, and what share of them the checks catch</td><td>How often such faults happen in space</td></tr>
+<tr><td>Chamber</td><td>None are planted. The chip runs the checks on the ground while temperature or supply voltage is swung under control, inside the board's rated range</td><td>Whether those heat and power conditions cause wrong answers on that chip</td><td>What radiation does, and how closely the bench matches a real orbit</td></tr>
+<tr><td>Beam</td><td>A proton, heavy-ion or neutron beam at a test facility, with the chip running the same checks</td><td>How often real particles produce a wrong answer on that chip, per particle</td><td>The rate in a given orbit, which also depends on the orbit, the shielding and the Sun</td></tr>
+<tr><td>Orbit</td><td>The space environment, on hardware in flight</td><td>What happened on that hardware in that orbit over that period</td><td>What another chip, orbit or period would give</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><b>The rule.</b> An injected row is never described as a radiation result. A row says which label it carries, which published study its fault shapes come from where that applies, and nothing beyond what its file records.</div>
+</section>
+
+<section id="injected" class="reveal">
+<div class="kicker">METHOD, PART 3 OF 4</div>
+<h2>How an injected row is built</h2>
+<p class="lede">Planting faults in software needs no facility, so it is where the work starts. Its value depends on the faults looking like real ones.</p>
+<ol class="steps">
+<li><b>Take the fault shapes from published measurements.</b> A single random bit flip is the textbook model, and measured faults often look different. NVIDIA's gate-level study of a data centre GPU found that half of all corrupted values are set to zero and that most bit-flip corruptions flip several bits. A 2026 beam study of machine learning accelerators found faults landing as rectangular regions of a layer's output. The shapes used for a row are taken from studies like these, and the row names its source.</li>
+<li><b>Plant them while the chip does real work.</b> The fault goes into the computation on the device, in the precision the model runs in, during a matrix multiply, a transformer kernel or a full model pass.</li>
+<li><b>Record three outcomes for every fault.</b> The answer stayed correct, the answer was wrong and a check caught it, or the answer was wrong and nothing noticed.</li>
+<li><b>Publish the file.</b> The row reports the counts for each outcome and links the result file and the study the fault shapes came from.</li>
+</ol>
+<p class="note">The planting of NVIDIA-shaped faults already exists in the suite's self-tests and has been run on ground GPUs; see <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">the finding on chipintegrity.org</a>. Replaying radiation fault shapes from beam studies is the next piece of work, and no such row exists yet.</p>
+</section>
+
+<section id="later" class="reveal">
+<div class="kicker">METHOD, PART 4 OF 4</div>
+<h2>Chamber, beam and orbit rows</h2>
+<p class="lede">These need a bench set-up, a beam or hardware in flight. Nothing here is claimed ahead of a result file.</p>
+<div class="grid3">
+<div class="panel"><h3>Chamber</h3><p>The hours-under-load probe runs while the board is cycled between hot and cold, or while its supply dips inside the rated range, with the temperature and the dip profile recorded in the file. <a href="columns/power-and-heat.html">More on this column</a>.</p></div>
+<div class="panel"><h3>Beam</h3><p>The chip runs the same probes in front of a proton, heavy-ion or neutron beam, with the outputs checked as they are produced. The row reports wrong answers per unit of fluence, split into noticed and unnoticed, next to the interrupts and latch-ups a standard test reports.</p></div>
+<div class="panel"><h3>Orbit</h3><p>The roadmap's fourth stage is to run the checks on a payload in orbit and publish that row next to a proton-beam column. An operator who already has hardware in orbit can run the open suite and <a href="take-part.html">submit a row</a> the same way.</p></div>
+</div>
+<p class="note">The roadmap also describes a public fault library that records, for each fault, its class, bit position, precision, chip, condition (heat, clock margin, radiation beam or orbit), outcome and how it was detected. Orbital rows feed that library. The full roadmap is on <a href="https://chipintegrity.org/run.html#roadmap">chipintegrity.org</a>.</p>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">orbital<b>ai</b>reliability.org</div><p>Open tests for whether AI chips in orbit return the right answers. The orbital part of <a href="https://chipintegrity.org/">chipintegrity.org</a>. MIT licensed. Every row is labelled by how it was measured.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="columns.html">Columns</a><a href="table.html">Table</a><a href="research.html">Research</a><a href="landscape.html">Landscape</a><a href="articles/index.html">Articles</a><a href="take-part.html">Take part</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/orbital.js"></script>
+</body>
+</html>

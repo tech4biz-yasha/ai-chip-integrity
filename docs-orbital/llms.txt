@@ -1,0 +1,31 @@
+# Orbital AI Reliability
+
+An open, vendor-neutral check of whether AI chips in orbit return correct answers, not only whether they survive radiation. Every result is labelled injected, chamber, beam or orbit and published as a file.
+
+The orbital part of the AI Chip Integrity Suite (https://chipintegrity.org). Source: https://github.com/tech4biz-yasha/ai-chip-integrity
+
+Every row carries one of four labels: injected (faults planted by software on real hardware on the ground), chamber (measured on the ground under controlled heat or power conditions), beam (measured under a proton, heavy-ion or neutron beam) or orbit (measured on hardware in orbit). As of this build the table has no rows.
+
+## Pages
+
+- Why AI chips get things wrong in space: https://orbitalaireliability.org/learn.html
+- How a row is measured: https://orbitalaireliability.org/method.html
+- What the table covers: https://orbitalaireliability.org/columns.html
+- The orbital table: https://orbitalaireliability.org/table.html
+- Published beam tests of AI accelerators: https://orbitalaireliability.org/research.html
+- AI computing in orbit: who, what and which rules: https://orbitalaireliability.org/landscape.html
+- Run it, submit a row, cite it: https://orbitalaireliability.org/take-part.html
+
+## Columns
+
+- Memory under orbital faults: https://orbitalaireliability.org/columns/memory.html. What happens to an AI model's answers when bits flip in the chip's memory, and whether anything catches it.
+- Model weights at rest: https://orbitalaireliability.org/columns/weights-at-rest.html. A check that model weights stored on a drive are still bit for bit correct when they are loaded.
+- Eclipse and heat cycling: https://orbitalaireliability.org/columns/power-and-heat.html. Power swings and temperature swings like those a satellite sees each orbit, added as test conditions.
+- Altitude: drones and aircraft: https://orbitalaireliability.org/columns/altitude.html. The step between ground and orbit, for AI chips on aircraft, drones and high-altitude platforms.
+- Energy per correct result: https://orbitalaireliability.org/columns/energy.html. Energy used per answer that was checked and found correct, on the ground and, from operators, in orbit.
+
+## Articles
+
+- 2026-12-08, A chip that survives is not a chip that is right: https://orbitalaireliability.org/articles/survives-is-not-right.html. In a 2026 proton test, an AI accelerator returned 39 wrong answers in a row while every health signal stayed normal. What that run shows about testing AI chips for space.
+- 2026-12-08, Injected, chamber, beam, orbit: four kinds of evidence, and why the label matters: https://orbitalaireliability.org/articles/four-labels.html. Planting a fault in software, cycling a board on a bench, putting a chip in a beam and flying it answer different questions. Why every row on this site says which one it is.
+- 2026-12-08, What Google's TPU proton test measured, and what it left open: https://orbitalaireliability.org/articles/google-tpu-proton-test.html. Google published radiation test results for its Trillium TPU. What the test did, what it found about memory, and the question it was not built to answer.

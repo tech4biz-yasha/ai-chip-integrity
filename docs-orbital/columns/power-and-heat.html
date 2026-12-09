@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do power and temperature swings cause wrong AI answers? | Orbital AI Reliability</title>
+<meta name="description" content="Power swings and temperature swings like those a satellite sees each orbit, added as test conditions.">
+<meta name="keywords" content="eclipse power cycling, thermal cycling, satellite computing temperature, COTS computers in orbit, orbital AI reliability, AI chips in orbit, orbital data center, space-based AI compute, silent data corruption, radiation effects on GPUs, single-event upset">
+<meta name="author" content="Yasha Khandelwal">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://orbitalaireliability.org/columns/power-and-heat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital AI Reliability">
+<meta property="og:title" content="Do power and temperature swings cause wrong AI answers? | Orbital AI Reliability">
+<meta property="og:description" content="Power swings and temperature swings like those a satellite sees each orbit, added as test conditions.">
+<meta property="og:url" content="https://orbitalaireliability.org/columns/power-and-heat.html">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/orbital.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Orbital AI Reliability articles" href="../feed.xml">
+<meta property="og:image" content="https://orbitalaireliability.org/og/columns-power-and-heat.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbitalaireliability.org/og/columns-power-and-heat.png">
+
+</head>
+<body data-page="columns">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="topin">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>orbital<b>ai</b>reliability.org</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Site">
+<a href="../learn.html">Learn</a>
+<a href="../method.html">Method</a>
+<a href="../columns.html" aria-current="page">Columns</a>
+<a href="../table.html">Table</a>
+<a href="../research.html">Research</a>
+<a href="../landscape.html">Landscape</a>
+<a href="../articles/index.html">Articles</a>
+<a href="../take-part.html">Take part</a>
+</nav>
+<a class="gh" href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>
+</div>
+</header>
+<main id="content">
+<div class="wrap"><div class="pagehead"><div class="crumb"><a href="../index.html">home</a> / <a href="../columns.html">columns</a> / power-and-heat</div><div class="kicker">COLUMN: POWER AND HEAT</div><h1>Eclipse and heat cycling</h1><p class="lede">Power swings and temperature swings like those a satellite sees each orbit, added as test conditions.</p></div>
+<section id="what" class="reveal">
+<div class="kicker">WHAT IT IS</div>
+<h2>Two conditions every orbit brings</h2>
+<p class="lede">A satellite in low orbit circles the Earth roughly every ninety minutes. On most orbits it passes from sunlight into the Earth's shadow and back on each lap, so its electronics warm and cool, and its power comes from solar panels at one moment and batteries the next. This column adds those two swings as test conditions.</p>
+</section>
+
+<section id="why" class="reveal">
+<div class="kicker">WHY IT MATTERS</div>
+<h2>Temperature and energy shape computing in orbit</h2>
+<p>A measurement study of commercial computers on satellites, by Xing and colleagues, describes itself as the first to measure thermal control, power management and performance for such devices in orbit. It reports that the satellite platform and the computers affect each other strongly through temperature and energy, and names those two as the main constraints on computing in space.</p>
+<p>Published work on these swings is mostly about slowdown, scheduling and thermal design. We have not found published measurements of whether they cause wrong answers on an AI chip. That is a statement about what we found, and such work may exist.</p>
+</section>
+
+<section id="measured" class="reveal">
+<div class="kicker">WHAT IS MEASURED</div>
+<h2>The same checks, while heat and supply are swung</h2>
+<ol class="plainlist">
+<li>The hours-under-load probe, which checks every result bit for bit, is repeated across hot and cold cycles with the temperature logged for each window.</li>
+<li>The same probes run while the supply voltage dips inside the board's rated range, with the shape of the dip recorded in the file.</li>
+<li>The row reports wrong answers, caught and missed, for each condition.</li>
+</ol>
+<p class="note">Supply dips can only be applied to a board on a bench with its own power supply. They are not possible on a rented cloud GPU, so this column will carry rows for owned boards only.</p>
+<div class="grid2">
+<div class="panel"><h3>The label</h3><p>Chamber: measured on the ground under controlled heat or power conditions, with no faults planted.</p></div>
+<div class="panel"><h3>The limit</h3><p>Cycling a board on a bench is an approximation of orbit. It reproduces the swing in temperature and supply, and leaves out vacuum, radiation and the exact profile of a given satellite.</p></div>
+</div>
+<div class="callout"><b>Where this stands.</b> No row exists for this column yet. The cells in <a href="../table.html">the table</a> stay empty until a result file is published.</div>
+<h3>Sources</h3>
+<ul class="plain">
+<li><b>Xing, Xu, Zhou, Li, Zhang, Qian and Wang, 2024.</b> Deciphering the Enigma of Satellite Computing with COTS Devices: Measurement and Analysis. <a href="https://arxiv.org/abs/2401.03435">arxiv.org</a></li>
+</ul>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="footin">
+<div><div class="brand">orbital<b>ai</b>reliability.org</div><p>Open tests for whether AI chips in orbit return the right answers. The orbital part of <a href="https://chipintegrity.org/">chipintegrity.org</a>. MIT licensed. Every row is labelled by how it was measured.</p></div>
+<div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../learn.html">Learn</a><a href="../method.html">Method</a><a href="../columns.html">Columns</a><a href="../table.html">Table</a><a href="../research.html">Research</a><a href="../landscape.html">Landscape</a><a href="../articles/index.html">Articles</a><a href="../take-part.html">Take part</a></nav></div>
+<div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
+</div>
+<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/orbital.js"></script>
+</body>
+</html>

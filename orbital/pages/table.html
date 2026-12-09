@@ -1,0 +1,20 @@
+{{INTRO}}
+<section id="table">
+<div class="kicker">THE TABLE</div>
+<h2>One row per chip and label</h2>
+<p class="lede">Rows are generated from result files in the repository. A cell is filled only when a file supports it, and an empty cell means not measured.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Chip</th><th>Label</th><th>Compute</th><th>Memory</th><th>Weights at rest</th><th>Power condition</th><th>Heat condition</th><th>Altitude</th><th>Energy per correct result</th><th>Source file</th></tr></thead>
+<tbody>
+{{ROWS}}
+</tbody>
+</table></div>
+<p class="note">Labels: injected (faults planted by software on real hardware on the ground), chamber (measured on the ground under controlled heat or power conditions), beam (measured under a proton, heavy-ion or neutron beam), orbit (measured on hardware in orbit). <a href="method.html#labels">What each label can and cannot show</a>.</p>
+</section>
+
+<section id="ground">
+<div class="kicker">MEANWHILE</div>
+<h2>Ground results from the same suite</h2>
+<p class="lede">The checks that will fill this table already run on data centre GPUs. Those results are not orbital rows, and they are published on the main site.</p>
+<p><a href="https://chipintegrity.org/results.html">Results from every chip measured on the ground</a> · <a href="https://chipintegrity.org/findings/index.html">Findings</a></p>
+</section>
