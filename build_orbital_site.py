@@ -19,8 +19,8 @@ it is one setting: the ORBITAL_SITE environment variable, or the default below.
     python3 build_orbital_site.py
     ORBITAL_SITE=https://example.org python3 build_orbital_site.py
 
-Rows in the table come from result files under results/orbital/. While that folder is empty the table says so; no
-row is ever written by hand. Standard library only, plus Pillow for the share images when it is installed.
+Rows in the table come from result files under results/orbital/, and so do the row counts on the home page and in
+llms.txt. While that folder is empty the table says so; no row is ever written by hand. Standard library only, plus Pillow for the share images when it is installed.
 """
 
 import glob
@@ -226,25 +226,32 @@ def read_run(path):
 
 def memory_cell(params, steps):
     """The Memory cell of a memory-fault campaign file: per precision, how many planted faults changed the answer and
-    who saw them. Only a precision whose campaign finished is shown, and nothing is shown for a file without one."""
-    lines = []
+    who saw them. Every fault shape gets the same number of trials, so the count is followed by the file's own figure
+    weighted to the source study's mix of shapes, and the trials per shape are named under the cell. Only a precision
+    whose campaign finished is shown, and nothing is shown for a file without one."""
+    lines, per_shape = [], None
     for name, (m, verdict) in steps.items():
         if not name.startswith("memfault_") or name == "memfault_summary" or verdict != "campaign-complete":
             continue
+        weighted = m.get("answer_changed_weighted_percent")
+        share = f" ({weighted:.1f}% when weighted to the study's mix of fault shapes)" if weighted is not None else ""
+        per_shape = m.get("trials_per_pattern", per_shape)
         lines.append(f'<b>{esc(name[len("memfault_"):])}</b>: {m["outcome_answer_changed"]} of {m["trials"]} planted '
-                     f'faults changed the answer; the read-back saw {m["readback_detected"]}; the multiply check flagged '
-                     f'{m["multiply_check_flagged"]} of the {m["multiply_check_runs"]} whose numbers changed')
+                     f'faults changed the answer{share}; the read-back saw {m["readback_detected"]}; the multiply check '
+                     f'flagged {m["multiply_check_flagged"]} of the {m["multiply_check_runs"]} whose numbers changed')
     if not lines:
         return ""
     source = FAULT_MODELS.get(params.get("fault_model"), params.get("fault_model", ""))
-    return "<br>".join(lines) + f'<span class="sub">{esc(str(params.get("model", "")))} · fault shapes: {esc(str(source))}</span>'
+    each = f" · {per_shape} faults per shape" if per_shape else ""
+    return ("<br>".join(lines) + f'<span class="sub">{esc(str(params.get("model", "")))}{each} · fault shapes: '
+            f'{esc(str(source))}</span>')
 
 
-def table_rows():
-    """One row per result file under results/orbital/. A file's label is the folder it sits in, so a row cannot carry
-    a label its file does not have, and a file that states a different label of its own is left out. A cell is filled
-    only from a kind of file this builder knows how to read; every other cell stays empty. With no files, the table
-    says so."""
+def row_list():
+    """(label, table row) for every result file under results/orbital/ that has a right to a row. A file's label is
+    the folder it sits in, so a row cannot carry a label its file does not have, and a file that states a different
+    label of its own is left out. A cell is filled only from a kind of file this builder knows how to read; every
+    other cell stays empty."""
     rows = []
     for label in LABELS:
         for path in sorted(glob.glob(os.path.join(RESULTS, label, "*.jsonl"))):
@@ -256,8 +263,20 @@ def table_rows():
                     continue
                 cells["memory"] = memory_cell(params, steps)
             link = f'<a href="{build_site.REPO}/blob/main/{rel}">{esc(os.path.basename(path))}</a>'
-            rows.append(f"<tr><td>{esc(device)}</td><td>{label}</td>" + "".join(f"<td>{cells[c]}</td>" for c in COLUMN_ORDER)
-                        + f"<td>{link}</td></tr>")
+            rows.append((label, f"<tr><td>{esc(device)}</td><td>{label}</td>"
+                         + "".join(f"<td>{cells[c]}</td>" for c in COLUMN_ORDER) + f"<td>{link}</td></tr>"))
+    return rows
+
+
+def rows_by_label():
+    """How many rows the table has under each of the four labels."""
+    labels = [label for label, _ in row_list()]
+    return {label: labels.count(label) for label in LABELS}
+
+
+def table_rows():
+    """The body of the table: one row per result file that has a right to one. With no files, the table says so."""
+    rows = [row for _, row in row_list()]
     if not rows:
         return (f'<tr><td colspan="{TABLE_COLUMNS}">No rows yet. No injected, chamber, beam or orbit result file has been '
                 f'published. This table fills only from result files.</td></tr>')
@@ -317,8 +336,10 @@ def home(built):
     cards = "".join(f'<a class="panel finding" href="articles/{sl}.html"><div class="date">{nice_date(d)}</div><h3>{esc(t)}</h3>'
                     f'<p>{esc(m)}</p></a>' for sl, d, t, m, _ in ARTICLES[:3])
     body = read("pages/index.html")
+    counts = rows_by_label()
     for key, value in (("SATELLITE", orbital_scene.satellite()), ("PAYLOAD", orbital_scene.payload()),
-                       ("MODEL", orbital_scene.model_json()), ("ARTICLE_CARDS", cards)):
+                       ("MODEL", orbital_scene.model_json()), ("ARTICLE_CARDS", cards),
+                       *((f"ROWS_{label.upper()}", str(counts[label]) if counts[label] else "none") for label in LABELS)):
         body = body.replace("{{" + key + "}}", value)
     return render("index", HOME["title"], HOME["desc"], HOME["keywords"], f"{SITE}/", body, "", built,
                   "home", head_extra=f'<script type="application/ld+json">{ld}</script>')
@@ -346,12 +367,22 @@ def feed():
             f'<author><name>Yasha Khandelwal</name></author>{entries}</feed>\n')
 
 
+def rows_sentence():
+    """The table's row count in words, by label, for llms.txt."""
+    counts = rows_by_label()
+    total = sum(counts.values())
+    if not total:
+        return "no rows"
+    parts = ", ".join(f"{counts[label]} {label}" for label in LABELS if counts[label])
+    return f"{total} row{'s' if total != 1 else ''} ({parts})"
+
+
 def llms():
     lines = [f"# {NAME}", "", HOME["desc"], "", f"The orbital part of the AI Chip Integrity Suite ({MAIN}). Source: "
              f"{build_site.REPO}", "", "Every row carries one of four labels: injected (faults planted by software on real "
              "hardware on the ground), chamber (measured on the ground under controlled heat or power conditions), beam "
              "(measured under a proton, heavy-ion or neutron beam) or orbit (measured on hardware in orbit). As of this "
-             "build the table has no rows.", "", "## Pages", ""]
+             f"build the table has {rows_sentence()}.", "", "## Pages", ""]
     lines += [f"- {m['h1']}: {SITE}/{p}.html" for p, m in PAGES.items()]
     lines += ["", "## Columns", ""] + [f"- {v[1]}: {SITE}/columns/{c}.html. {v[3]}" for c, v in COLUMNS.items()]
     lines += ["", "## Articles", ""] + [f"- {d}, {t}: {SITE}/articles/{sl}.html. {m}" for sl, d, t, m, _ in ARTICLES]

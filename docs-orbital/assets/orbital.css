@@ -32,6 +32,10 @@ a.panel:hover{border-color:var(--blue)}
 .learn{border-color:var(--line)}
 .foot{background:#000;border-top-color:var(--line)}
 table{font-size:14.5px}
+table.rows td{vertical-align:top}
+table.rows td:nth-child(n+3):nth-child(-n+9):not(:empty){min-width:30rem;line-height:1.55}
+table.rows td b{color:var(--text)}
+@media(max-width:720px){table.rows td:nth-child(n+3):nth-child(-n+9):not(:empty){min-width:17rem}}
 article.post{max-width:760px}
 article.post h2{font-size:clamp(22px,2.4vw,30px);margin-top:44px;max-width:none}
 article.post p{font-size:18px;line-height:1.75}

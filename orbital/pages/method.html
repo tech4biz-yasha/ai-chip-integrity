@@ -37,7 +37,7 @@
 <li><b>Record three outcomes for every fault.</b> The answer stayed correct, the answer was wrong and a check caught it, or the answer was wrong and nothing noticed.</li>
 <li><b>Publish the file.</b> The row reports the counts for each outcome and links the result file and the study the fault shapes came from.</li>
 </ol>
-<p class="note">The planting of NVIDIA-shaped faults already exists in the suite's self-tests and has been run on ground GPUs; see <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">the finding on chipintegrity.org</a>. Replaying radiation fault shapes from beam studies is the next piece of work, and no such row exists yet.</p>
+<p class="note">The planting of NVIDIA-shaped faults already exists in the suite's self-tests and has been run on ground GPUs; see <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">the finding on chipintegrity.org</a>. The first row built from beam data replays the memory error patterns of a published neutron-beam study of GPU memory (<a href="https://doi.org/10.1145/3466752.3480111">Sullivan et al., MICRO 2021</a>). It plants each fault in a model's stored weights, runs the model with the fault left in, and records one of four outcomes: no change, numbers changed with the same answer, answer changed, or a visible failure. It is in <a href="table.html">the table</a>. Faults planted in the arithmetic itself in shapes taken from beam data have no row yet.</p>
 </section>
 
 <section id="later">

@@ -51,10 +51,10 @@
 <div class="kicker">THE TABLE</div>
 <h2>One row per chip and label</h2>
 <p class="lede">Rows are generated from result files in the repository. A cell is filled only when a file supports it, and an empty cell means not measured.</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table class="rows">
 <thead><tr><th>Chip</th><th>Label</th><th>Compute</th><th>Memory</th><th>Weights at rest</th><th>Power condition</th><th>Heat condition</th><th>Altitude</th><th>Energy per correct result</th><th>Source file</th></tr></thead>
 <tbody>
-<tr><td colspan="10">No rows yet. No injected, chamber, beam or orbit result file has been published. This table fills only from result files.</td></tr>
+<tr><td>NVIDIA H100 NVL</td><td>injected</td><td></td><td><b>bf16</b>: 111 of 210 planted faults changed the answer (40.3% when weighted to the study's mix of fault shapes); the read-back saw 210; the multiply check flagged 0 of the 205 whose numbers changed<br><b>fp16</b>: 51 of 210 planted faults changed the answer (5.1% when weighted to the study's mix of fault shapes); the read-back saw 210; the multiply check flagged 0 of the 175 whose numbers changed<br><b>fp32</b>: 56 of 210 planted faults changed the answer (5.9% when weighted to the study's mix of fault shapes); the read-back saw 210; the multiply check flagged 0 of the 203 whose numbers changed<span class="sub">Qwen/Qwen2.5-0.5B · 30 faults per shape · fault shapes: Sullivan et al., MICRO 2021</span></td><td></td><td></td><td></td><td></td><td></td><td><a href="https://github.com/tech4biz-yasha/ai-chip-integrity/blob/main/results/orbital/injected/h100_nvl_memfault.jsonl">h100_nvl_memfault.jsonl</a></td></tr>
 </tbody>
 </table></div>
 <p class="note">Labels: injected (faults planted by software on real hardware on the ground), chamber (measured on the ground under controlled heat or power conditions), beam (measured under a proton, heavy-ion or neutron beam), orbit (measured on hardware in orbit). <a href="method.html#labels">What each label can and cannot show</a>.</p>
@@ -74,7 +74,7 @@
 <div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="columns.html">Columns</a><a href="table.html">Table</a><a href="research.html">Research</a><a href="landscape.html">Landscape</a><a href="articles/index.html">Articles</a><a href="take-part.html">Take part</a></nav></div>
 <div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
 </div>
-<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+<div class="footbase">Page generated on 2026-12-09. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
 </footer>
 <script src="assets/site.js"></script>
 <script src="assets/orbital.js"></script>

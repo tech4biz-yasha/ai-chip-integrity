@@ -85,7 +85,7 @@
 <li><b>Record three outcomes for every fault.</b> The answer stayed correct, the answer was wrong and a check caught it, or the answer was wrong and nothing noticed.</li>
 <li><b>Publish the file.</b> The row reports the counts for each outcome and links the result file and the study the fault shapes came from.</li>
 </ol>
-<p class="note">The planting of NVIDIA-shaped faults already exists in the suite's self-tests and has been run on ground GPUs; see <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">the finding on chipintegrity.org</a>. Replaying radiation fault shapes from beam studies is the next piece of work, and no such row exists yet.</p>
+<p class="note">The planting of NVIDIA-shaped faults already exists in the suite's self-tests and has been run on ground GPUs; see <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">the finding on chipintegrity.org</a>. The first row built from beam data replays the memory error patterns of a published neutron-beam study of GPU memory (<a href="https://doi.org/10.1145/3466752.3480111">Sullivan et al., MICRO 2021</a>). It plants each fault in a model's stored weights, runs the model with the fault left in, and records one of four outcomes: no change, numbers changed with the same answer, answer changed, or a visible failure. It is in <a href="table.html">the table</a>. Faults planted in the arithmetic itself in shapes taken from beam data have no row yet.</p>
 </section>
 
 <section id="later" class="reveal">
@@ -107,7 +107,7 @@
 <div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="columns.html">Columns</a><a href="table.html">Table</a><a href="research.html">Research</a><a href="landscape.html">Landscape</a><a href="articles/index.html">Articles</a><a href="take-part.html">Take part</a></nav></div>
 <div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
 </div>
-<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+<div class="footbase">Page generated on 2026-12-09. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
 </footer>
 <script src="assets/site.js"></script>
 <script src="assets/orbital.js"></script>

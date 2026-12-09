@@ -4,7 +4,7 @@ An open, vendor-neutral check of whether AI chips in orbit return correct answer
 
 The orbital part of the AI Chip Integrity Suite (https://chipintegrity.org). Source: https://github.com/tech4biz-yasha/ai-chip-integrity
 
-Every row carries one of four labels: injected (faults planted by software on real hardware on the ground), chamber (measured on the ground under controlled heat or power conditions), beam (measured under a proton, heavy-ion or neutron beam) or orbit (measured on hardware in orbit). As of this build the table has no rows.
+Every row carries one of four labels: injected (faults planted by software on real hardware on the ground), chamber (measured on the ground under controlled heat or power conditions), beam (measured under a proton, heavy-ion or neutron beam) or orbit (measured on hardware in orbit). As of this build the table has 1 row (1 injected).
 
 ## Pages
 

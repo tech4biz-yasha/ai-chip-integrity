@@ -1,7 +1,7 @@
 """
 Tests for build_orbital_site.py, which builds the orbital site into docs-orbital/. They hold the site to its own
 rules: four labels and no others, a table that fills only from result files, every internal link opening, the stated
-limits present while no orbital row exists, and one address setting shared with the main site.
+limits present, row counts that come from the files, and one address setting shared with the main site.
 Run from the repo root:  python -m pytest -q
 """
 
@@ -90,7 +90,8 @@ def memfault_file(path, label="injected", verdict="campaign-complete"):
     objs = [{"testRunArtifact": {"testRunStart": {
         "name": "ai-chip-integrity-memfault", "dutInfo": {"hardwareInfos": [{"name": "Example <Chip>"}]},
         "parameters": {"label": label, "model": "example/model", "fault_model": "sullivan-micro-2021-table-1"}}}}]
-    objs += step("0", "memfault_fp16", {"trials": 210, "outcome_answer_changed": 17, "readback_detected": 210,
+    objs += step("0", "memfault_fp16", {"trials": 210, "trials_per_pattern": 30, "outcome_answer_changed": 17,
+                                        "answer_changed_weighted_percent": 3.456, "readback_detected": 210,
                                         "multiply_check_runs": 90, "multiply_check_flagged": 2}, verdict)
     objs += step("1", "memfault_bf16", {"trials": 0}, "nondeterministic-kernel")
     objs += step("2", "memfault_summary", {"trials": 210}, verdict)
@@ -103,9 +104,9 @@ def test_a_memory_fault_file_fills_the_memory_cell_and_no_other(tmp_path, monkey
     memfault_file(tmp_path / "injected" / "example_memfault.jsonl")
     rows = orbital.table_rows()
     assert rows.count("<tr>") == 1 and "<td>Example &lt;Chip&gt;</td><td>injected</td>" in rows
-    assert "<b>fp16</b>: 17 of 210 planted faults changed the answer; the read-back saw 210; the multiply check " \
-           "flagged 2 of the 90 whose numbers changed" in rows
-    assert "example/model · fault shapes: Sullivan et al., MICRO 2021" in rows
+    assert "<b>fp16</b>: 17 of 210 planted faults changed the answer (3.5% when weighted to the study's mix of fault " \
+           "shapes); the read-back saw 210; the multiply check flagged 2 of the 90 whose numbers changed" in rows
+    assert "example/model · 30 faults per shape · fault shapes: Sullivan et al., MICRO 2021" in rows
     assert "bf16" not in rows                                         # a precision that was not judged is not shown
     assert rows.count("<td></td>") == orbital.TABLE_COLUMNS - 4       # chip, label, memory and the file are filled
     cells = re.findall(r"<td>(.*?)</td>", rows, re.S)
@@ -129,14 +130,31 @@ def test_the_table_header_matches_the_column_count():
     assert head.count("<th>") == orbital.TABLE_COLUMNS
 
 
-def test_limits_are_stated_while_no_orbital_row_exists():
-    if any(pathlib.Path(orbital.RESULTS).rglob("*.jsonl")):
-        pytest.skip("orbital rows exist; the wording is reviewed by hand when the first one lands")
-    home = (OUT / "index.html").read_text()
+def test_limits_are_stated_and_row_counts_come_from_the_files(tmp_path, monkeypatch):
+    """The home page and llms.txt say how many rows each label has, counted from the result files, and the stated
+    limits stay on the home page whether or not a row exists."""
+    monkeypatch.setattr(orbital, "RESULTS", str(tmp_path))
+    home = orbital.home("2026-01-01")
     assert "What this site does not claim." in home and home.count("so far: none") == 4
-    assert "No rows yet" in (OUT / "table.html").read_text()
-    for slug in orbital.COLUMNS:
-        assert "No row exists for this column yet" in (OUT / "columns" / f"{slug}.html").read_text()
+    assert "the table has no rows." in orbital.llms()
+    memfault_file(tmp_path / "injected" / "example_memfault.jsonl")
+    memfault_file(tmp_path / "beam" / "misplaced.jsonl", label="injected")          # no right to a row, so not counted
+    assert orbital.rows_by_label() == {"injected": 1, "chamber": 0, "beam": 0, "orbit": 0}
+    home = orbital.home("2026-01-01")
+    assert "What this site does not claim." in home and home.count("so far: none") == 3
+    assert "Orbital rows so far: 1<" in home and "There are no chamber, beam or orbit rows yet." in home
+    assert "the table has 1 row (1 injected)." in orbital.llms()
+
+
+def test_the_built_site_matches_the_result_files():
+    """The pages built from the repository's own results/orbital/ agree with what is in that folder."""
+    counts = orbital.rows_by_label()
+    home, table = (OUT / "index.html").read_text(), (OUT / "table.html").read_text()
+    assert home.count("so far: none") == sum(1 for n in counts.values() if not n)
+    if not (counts["chamber"] or counts["beam"] or counts["orbit"]):
+        assert "There are no chamber, beam or orbit rows yet." in home
+    assert ("No rows yet" in table) == (not sum(counts.values()))
+    assert table.count("<td>injected</td>") == counts["injected"]
 
 
 def test_one_address_setting_feeds_both_sites():

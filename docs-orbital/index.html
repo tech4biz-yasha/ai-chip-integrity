@@ -97,7 +97,7 @@
 <h2>Four kinds of evidence, never mixed</h2>
 <p class="lede">A fault planted in software, a result from a heat or power test on the bench, a fault caused by a particle beam and a fault seen in orbit are different kinds of evidence. Every row carries one of four labels, and a row never claims more than its label.</p>
 <div class="labels">
-<div><div class="tag inj">Injected</div><h3>Faults planted by software</h3><p>Planted on real hardware, on the ground, shaped like faults measured in a named, published study. Shows how a fault becomes a wrong answer and whether the checks catch it.</p><div class="state">Orbital rows so far: none</div></div>
+<div><div class="tag inj">Injected</div><h3>Faults planted by software</h3><p>Planted on real hardware, on the ground, shaped like faults measured in a named, published study. Shows how a fault becomes a wrong answer and whether the checks catch it.</p><div class="state">Orbital rows so far: 1</div></div>
 <div><div class="tag cham">Chamber</div><h3>Heat and power conditions on the ground</h3><p>The same checks run while temperature or supply voltage is swung under control, the way a satellite's do on every orbit. Shows whether those conditions alone cause wrong answers.</p><div class="state">Rows so far: none</div></div>
 <div><div class="tag beam">Beam</div><h3>Faults from a particle beam</h3><p>The same checks run while a proton, heavy-ion or neutron beam passes through the chip at a test facility. Shows how often real particles produce a wrong answer.</p><div class="state">Rows so far: none</div></div>
 <div><div class="tag orb">Orbit</div><h3>Faults seen in space</h3><p>The same checks run on hardware in orbit, by this project or by an operator who submits the files. Shows what happened in the real environment.</p><div class="state">Rows so far: none</div></div>
@@ -109,8 +109,8 @@
 <div class="o-kick">Where the work stands</div>
 <h2>What exists today, and what does not</h2>
 <div class="grid2">
-<div class="panel"><h3>Measured on the ground</h3><p>The checks behind this site already run on data centre GPUs, and their self-tests plant faults shaped like NVIDIA's own gate-level fault measurements. On a rented RTX 4090 the reference check alone flagged all 294 of those planted faults. Those results, with their files, are on <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">chipintegrity.org</a>.</p></div>
-<div class="panel"><h3>Not measured yet</h3><p>No row on this site comes from a chamber, a beam or orbit, and no row yet replays a published radiation fault pattern. Until a result file exists, this site explains the problem, the method and the published research, and says plainly which is which.</p></div>
+<div class="panel"><h3>Measured on the ground</h3><p>The checks behind this site already run on data centre GPUs, and their self-tests plant faults shaped like NVIDIA's own gate-level fault measurements. On a rented RTX 4090 the reference check alone flagged all 294 of those planted faults. Those results, with their files, are on <a href="https://chipintegrity.org/findings/nvidia-fault-patterns.html">chipintegrity.org</a>. The first row in <a href="table.html">this site's table</a> is injected as well: memory faults in the shapes reported by a published neutron-beam study of GPU memory, planted in a language model's weights on a data centre GPU.</p></div>
+<div class="panel"><h3>Not measured yet</h3><p>No row on this site comes from a chamber, a beam or orbit. An injected row shows what a fault of a measured shape does to an answer and which checks see it. It does not show how often such faults happen. Where no result file exists, this site explains the problem, the method and the published research, and says plainly which is which.</p></div>
 </div>
 <div class="callout"><b>What this site does not claim.</b> There are no chamber, beam or orbit rows yet. Faults planted by software are not proven equal to real radiation, and software cannot reproduce how a memory cell physically fails. Figures quoted from published papers are those papers' figures, read from the source and linked; they are not measurements by this project. Empty cells in the table stay empty.</div>
 </div></section>
@@ -137,7 +137,7 @@
 <div><div class="fh">THE SITE</div><nav aria-label="Footer"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="method.html">Method</a><a href="columns.html">Columns</a><a href="table.html">Table</a><a href="research.html">Research</a><a href="landscape.html">Landscape</a><a href="articles/index.html">Articles</a><a href="take-part.html">Take part</a></nav></div>
 <div><div class="fh">CITE</div><p>Yasha Khandelwal, ai-chip-integrity, version 0.5.0, 2026, <a href="https://doi.org/10.5281/zenodo.23613283">https://doi.org/10.5281/zenodo.23613283</a></p></div>
 </div>
-<div class="footbase">Page generated on 2026-12-08. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
+<div class="footbase">Page generated on 2026-12-09. Source on <a href="https://github.com/tech4biz-yasha/ai-chip-integrity">GitHub</a>.</div>
 </footer>
 <script src="assets/site.js"></script>
 <script src="assets/orbital.js"></script>
